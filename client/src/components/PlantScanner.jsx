@@ -85,17 +85,7 @@ export default function PlantScanner({ onCapture, onClose }) {
     }
   };
 
-  // 1. Helper to convert a file/blob to a Base64 string
-  const convertBlobToBase64 = (blob) => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  };
-
-  // 2. Updated capture, compress, and convert to Base64 before firing callback
+  // Pass the image Blob to the dashboard so it is read and compressed once.
   const capturePhoto = () => {
     const video = videoRef.current;
     if (!video || !video.videoWidth) return;
@@ -119,30 +109,20 @@ export default function PlantScanner({ onCapture, onClose }) {
     const ctx = canvas.getContext('2d');
     ctx.drawImage(video, 0, 0, width, height);
 
-    canvas.toBlob(async (blob) => {
+    canvas.toBlob((blob) => {
       if (blob && onCapture) {
-        try {
-          const base64String = await convertBlobToBase64(blob);
-          stopCurrentStream();
-          onCapture(base64String); // Passes clean base64 string up
-        } catch (err) {
-          console.error('Base64 conversion error:', err);
-        }
+        stopCurrentStream();
+        onCapture(blob);
       }
     }, 'image/jpeg', 0.85);
   };
 
-  // 3. Updated file upload handler
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
+  const handleFileUpload = (e) => {
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = '';
     if (file && onCapture) {
-      try {
-        const base64String = await convertBlobToBase64(file);
-        stopCurrentStream();
-        onCapture(base64String); // Passes clean base64 string up
-      } catch (err) {
-        console.error('File read error:', err);
-      }
+      stopCurrentStream();
+      onCapture(file);
     }
   };
 

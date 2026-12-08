@@ -8,6 +8,9 @@ const getApiBaseUrl = () => {
   if (window.location.hostname.includes('localhost')) {
     return 'http://localhost:5000/api';
   }
+  if (window.location.hostname === '127.0.0.1') {
+    return '/api';
+  }
   return 'https://dr-plant-ai.onrender.com/api';
 };
 

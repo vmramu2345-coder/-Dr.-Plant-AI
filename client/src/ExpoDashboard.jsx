@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Bot, Globe, RotateCcw, Volume2, Upload, ScanLine, Activity, 
   CheckCircle, AlertTriangle, Target, Droplet, Leaf, ShieldAlert, 
   Sparkles, Download, Camera
 } from 'lucide-react';
-import { fetchExpoStats } from './services/api';
+import { fetchExpoStats, scanPlantImage } from './services/api';
 import PlantScanner from './components/PlantScanner';
 import DiagnosisResult from './components/DiagnosisResult';
 
@@ -490,7 +490,6 @@ export default function ExpoDashboard() {
 
   const t = UI_TEXT[language] || UI_TEXT.en;
   const sprayText = SPRAY_TEXT[language] || SPRAY_TEXT.en;
-  const fileInputRef = useRef(null);
   const availableSprays = [
     { type: 'organic', label: t.organic, recommendation: scanResult?.treatmentCards?.organicSolution },
     { type: 'chemical', label: sprayText.pesticide, recommendation: scanResult?.treatmentCards?.chemicalSpray }
@@ -576,6 +575,10 @@ export default function ExpoDashboard() {
     try {
       // Helper function to compress and convert File/Blob to Base64
       const convertBase64 = (fileData) => {
+        if (!(fileData instanceof Blob)) {
+          return Promise.reject(new TypeError('Please select or capture a valid image file.'));
+        }
+
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.readAsDataURL(fileData);
@@ -617,23 +620,14 @@ export default function ExpoDashboard() {
 
       const base64Image = await convertBase64(file);
 
-      const API_URL = "https://dr-plant-ai-git-main-mirs2.vercel.app";
-      const response = await fetch(`${API_URL}/api/scan`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          imageBase64: base64Image,
-          mimeType: 'image/jpeg',
-          language: targetLang || 'en',
-          scanType: targetType || 'all',
-          plantCategory: targetCategory,
-          plantSelection: targetSelection
-        })
+      const res = await scanPlantImage({
+        imageBase64: base64Image,
+        mimeType: 'image/jpeg',
+        language: targetLang || 'en',
+        scanType: targetType || 'all',
+        plantCategory: targetCategory,
+        plantSelection: targetSelection
       });
-
-      const res = await response.json();
 
       if (res?.success) {
         setScanResult(res.data);
@@ -835,7 +829,18 @@ export default function ExpoDashboard() {
                 <h3 className="text-lg font-bold text-slate-900 mb-1">{t.scanTitle} {t[scanType]}</h3>
                 <p className="text-xs text-slate-500 mb-6 max-w-xs">{t.scanSub}</p>
 
-                <input type="file" ref={fileInputRef} onChange={(e) => e.target.files[0] && handleScan(e.target.files[0])} accept="image/*" className="hidden" />
+                <input
+                  id="plant-image-input"
+                  type="file"
+                  accept="image/*"
+                  disabled={isScanning}
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+                    event.currentTarget.value = '';
+                    if (file) void handleScan(file);
+                  }}
+                  className="sr-only"
+                />
 
                 <div className="flex gap-3 w-full max-w-xs">
                   <button
@@ -847,14 +852,16 @@ export default function ExpoDashboard() {
                     {t.openCamera}
                   </button>
 
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isScanning}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition-colors disabled:opacity-50"
+                  <label
+                    htmlFor="plant-image-input"
+                    aria-disabled={isScanning}
+                    className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-800 text-white rounded-xl text-xs font-bold transition-colors ${
+                      isScanning ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-slate-900'
+                    }`}
                   >
                     <Upload className="w-4 h-4" />
                     {isScanning ? t.scanning : t.chooseFile}
-                  </button>
+                  </label>
                 </div>
               </>
             )}

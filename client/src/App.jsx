@@ -1,5 +1,10 @@
 import ExpoDashboard from './ExpoDashboard';
+import { LanguageProvider } from './context/LanguageContext';
 
 export default function App() {
-  return <ExpoDashboard />;
+  return (
+    <LanguageProvider>
+      <ExpoDashboard />
+    </LanguageProvider>
+  );
 }
