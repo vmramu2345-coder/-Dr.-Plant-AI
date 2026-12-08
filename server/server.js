@@ -30,21 +30,11 @@ app.options('*', cors());
 const ai = new GoogleGenAI({ 
   apiKey: process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY 
 });
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
-
-const generateDiagnosis = async (request) => {
-  const maxAttempts = 3;
-
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    try {
-      return await ai.models.generateContent(request);
-    } catch (error) {
-      const isUnavailable = error?.status === 503 || error?.code === 503 || error?.error?.code === 503;
-      if (!isUnavailable || attempt === maxAttempts) throw error;
-
-      await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
-    }
-  }
+const SCAN_TYPES = ['leaf', 'stem', 'root', 'flower', 'fruit'];
+const TRIAGE_CHOICES = {
+  soilFeel: ['dry', 'moist', 'wet'],
+  leafAge: ['young', 'mature', 'old'],
+  sunlight: ['full_sun', 'partial_shade', 'shade']
 };
 
 // Increase JSON and URL-encoded body size limit to handle raw Base64 image payloads safely
@@ -57,15 +47,20 @@ const getUpdatedStats = async () => {
     const totalScans = await ScanLog.countDocuments();
     const healthyCount = await ScanLog.countDocuments({ healthScore: { $gte: 75 } });
     const diseasedCount = Math.max(0, totalScans - healthyCount);
+    const confidenceStats = await ScanLog.aggregate([
+      { $match: { diagnosisConfidence: { $exists: true, $gte: 0, $lte: 100 } } },
+      { $group: { _id: null, averageConfidence: { $avg: '$diagnosisConfidence' } } }
+    ]);
+    const averageConfidence = confidenceStats[0]?.averageConfidence;
     return { 
       totalScans, 
       healthyCount, 
       diseasedCount, 
-      accuracyRate: 96 
+      accuracyRate: Number.isFinite(averageConfidence) ? Math.round(averageConfidence) : null
     };
   } catch (err) {
     console.warn('⚠️ Database stats query failed, serving defaults:', err.message);
-    return { totalScans: 1, healthyCount: 0, diseasedCount: 1, accuracyRate: 96 };
+    return { totalScans: 0, healthyCount: 0, diseasedCount: 0, accuracyRate: null };
   }
 };
 
@@ -81,10 +76,33 @@ app.post('/api/scan', async (req, res) => {
   await connectDB();
 
   try {
-    const { imageBase64, mimeType = 'image/jpeg', language = 'en', scanType = 'leaf' } = req.body;
+    const {
+      imageBase64,
+      mimeType = 'image/jpeg',
+      language = 'en',
+      scanType = 'leaf',
+      triage = {}
+    } = req.body;
 
     if (!imageBase64) {
       return res.status(400).json({ success: false, error: 'No image data provided.' });
+    }
+
+    if (!SCAN_TYPES.includes(scanType)) {
+      return res.status(400).json({ success: false, error: 'Invalid scan type. Choose leaf, stem, root, flower, or fruit.' });
+    }
+
+    if (!triage || typeof triage !== 'object' || Array.isArray(triage)) {
+      return res.status(400).json({ success: false, error: 'Invalid triage data.' });
+    }
+
+    const normalizedTriage = {};
+    for (const [field, allowedValues] of Object.entries(TRIAGE_CHOICES)) {
+      const value = triage[field];
+      if (value !== undefined && value !== null && value !== '' && !allowedValues.includes(value)) {
+        return res.status(400).json({ success: false, error: `Invalid triage value for ${field}.` });
+      }
+      if (value) normalizedTriage[field] = value;
     }
 
     // Clean data URL prefix if present in the base64 payload
@@ -92,14 +110,46 @@ app.post('/api/scan', async (req, res) => {
 
     console.log(`🔍 Processing ${scanType} image in language '${language}' with Gemini Vision...`);
 
-    const promptText = `You are an expert plant pathologist. Analyze this ${scanType} image.
+    const partInstructions = {
+      leaf: 'Focus on visible leaf symptoms such as spots, discoloration, curling, holes, mildew, and wilting.',
+      stem: 'Focus on the stem or trunk, including bark or surface lesions, cankers, cracks, discoloration, rot, swelling, and wilting. Do not diagnose from leaf symptoms unless they are visible.',
+      root: 'Focus on visible roots, including rot, discoloration, lesions, knots, dryness, and root structure. Do not diagnose from leaves or stems unless they are visible.',
+      flower: 'Focus on visible flowers, including petals, buds, blossoms, discoloration, spots, wilting, rot, pests, and abnormal growth.',
+      fruit: 'Focus on visible fruits, including spots, lesions, rot, cracking, discoloration, pests, deformation, and premature drop.'
+    };
+    const triageContext = [
+      ['Soil feel', normalizedTriage.soilFeel],
+      ['Leaf age', normalizedTriage.leafAge],
+      ['Sunlight', normalizedTriage.sunlight]
+    ]
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value.replace(/_/g, ' ')}`)
+      .join('\n') || 'No triage observations were provided.';
+    const promptText = `You are an expert plant pathologist and botanist. Diagnose the ${scanType} shown in the image. ${partInstructions[scanType]}
+Accuracy rules:
+1. Identify the plant species before naming a disease.
+2. Distinguish visible evidence from assumptions. Do not invent a species or disease when evidence is weak.
+3. If the species or exact disease cannot be confirmed, use "Unidentified plant" or "Uncertain diagnosis" and explain the limitation.
+4. Prefer a conservative common disease category when one exact pathogen cannot be confirmed.
+5. Do not diagnose based only on general color or poor-quality, cropped, obstructed, or unrelated images.
+6. Assign confidence from 0 to 100 based on visible evidence and species certainty; values below 60 require uncertainty in the diagnosis.
+7. If the selected plant part is not visible, do not claim a symptom or disease for that part.
+Use these grower-provided observations as supporting context only; visible image evidence remains primary:
+${triageContext}
 Provide all output string values strictly in language code: "${language}".
 
 Return ONLY a raw JSON object matching this structure EXACTLY:
 {
-  "plantName": "Species name and disease condition in ${language}",
+  "commonPlantName": "Common plant name in ${language}",
+  "scientificName": "Scientific binomial or closest confirmed taxonomic name, or Unknown",
+  "plantName": "Common plant name followed by scientific name in parentheses",
+  "diagnosisName": "Exact disease name or Healthy",
   "healthScore": 85,
-  "healthStatus": "Healthy or Disease Name in ${language}",
+  "healthStatus": "Healthy or diagnosis name in ${language}",
+  "diagnosisConfidence": 85,
+  "evidenceObserved": "Key visible evidence supporting the diagnosis in ${language}",
+  "uncertainty": "What could not be confirmed or why diagnosis is uncertain in ${language}",
+  "possibleAlternatives": ["Possible alternative diagnosis 1", "Possible alternative diagnosis 2"],
   "speechSummary": "2-sentence diagnostic summary for speech synthesis in ${language}",
   "careRequirements": {
     "watering": "Watering guidelines in ${language}",
@@ -114,8 +164,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
 }`;
 
     // Execute Gemini 2.5 Flash Multimodal request
-    const response = await generateDiagnosis({
-      model: GEMINI_MODEL,
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
       contents: [
         { inlineData: { mimeType: mimeType, data: cleanBase64 } },
         promptText
@@ -126,6 +176,27 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
     const analysisText = response.text;
     const cleanedJson = analysisText.replace(/```json/g, '').replace(/```/g, '').trim();
     const aiAnalysis = JSON.parse(cleanedJson);
+    const diagnosisConfidence = Number.isFinite(Number(aiAnalysis.diagnosisConfidence))
+      ? Math.max(0, Math.min(100, Math.round(Number(aiAnalysis.diagnosisConfidence))))
+      : 0;
+    const diagnosisName = aiAnalysis.diagnosisName || aiAnalysis.healthStatus || 'Uncertain diagnosis';
+    const commonPlantName = aiAnalysis.commonPlantName || 'Unidentified plant';
+    const scientificName = aiAnalysis.scientificName || 'Unknown';
+    aiAnalysis.diagnosisName = diagnosisName;
+    aiAnalysis.commonPlantName = commonPlantName;
+    aiAnalysis.scientificName = scientificName;
+    aiAnalysis.plantName = aiAnalysis.plantName || (scientificName === 'Unknown'
+      ? commonPlantName
+      : `${commonPlantName} (${scientificName})`);
+    aiAnalysis.diagnosisConfidence = diagnosisConfidence;
+    aiAnalysis.healthStatus = aiAnalysis.healthStatus || diagnosisName;
+    aiAnalysis.evidenceObserved = aiAnalysis.evidenceObserved || 'No reliable visible evidence was confirmed.';
+    aiAnalysis.uncertainty = aiAnalysis.uncertainty || (diagnosisConfidence < 60
+      ? 'Species or diagnosis could not be confirmed with the available image.'
+      : 'No major uncertainty stated.');
+    aiAnalysis.possibleAlternatives = Array.isArray(aiAnalysis.possibleAlternatives)
+      ? aiAnalysis.possibleAlternatives
+      : [];
 
     // Persist scan logs to database
     try {
@@ -133,9 +204,17 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
         plantName: aiAnalysis.plantName,
         healthStatus: aiAnalysis.healthStatus,
         healthScore: aiAnalysis.healthScore,
+        diagnosisName: aiAnalysis.diagnosisName,
+        commonPlantName: aiAnalysis.commonPlantName,
+        scientificName: aiAnalysis.scientificName,
+        diagnosisConfidence,
+        evidenceObserved: aiAnalysis.evidenceObserved,
+        uncertainty: aiAnalysis.uncertainty,
+        possibleAlternatives: aiAnalysis.possibleAlternatives,
         speechSummary: aiAnalysis.speechSummary,
         languageUsed: language,
         scanType: scanType,
+        triage: Object.keys(normalizedTriage).length ? normalizedTriage : undefined,
         careRequirements: aiAnalysis.careRequirements,
         treatmentCards: aiAnalysis.treatmentCards
       });
@@ -166,9 +245,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   }
 });
 
-// Run as a server on Render/local environments; Vercel uses the exported app.
-const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
-if (!isVercel) {
+// Local development fallback runner (Ignored by Vercel serverless runtime)
+if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, async () => {
     console.log(`🚀 Dr. Plant AI Server listening locally on port ${PORT}`);

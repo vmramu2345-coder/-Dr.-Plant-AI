@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Upload, Eye, RefreshCw, Scan, AlertCircle, Leaf, Trees, Sprout } from 'lucide-react';
 
 export default function CameraScanner({ onScan, isScanning }) {
-  const [scanType, setScanType] = useState('leaf'); // 'leaf' | 'plant' | 'tree'
+  const [scanType, setScanType] = useState('leaf');
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -80,7 +80,7 @@ export default function CameraScanner({ onScan, isScanning }) {
   return (
     <div className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl border border-emerald-100/80 shadow-sm text-center">
       
-      {/* Target Selector Options: Leaf | Plant | Tree */}
+      {/* Target Selector Options: Leaf | Stem | Root */}
       <div className="mb-4">
         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2 text-left">
           Select Target Type
@@ -100,26 +100,50 @@ export default function CameraScanner({ onScan, isScanning }) {
 
           <button
             type="button"
-            onClick={() => setScanType('plant')}
+            onClick={() => setScanType('stem')}
             className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
-              scanType === 'plant'
+              scanType === 'stem'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Sprout className="w-3.5 h-3.5" /> Plant
+            <Sprout className="w-3.5 h-3.5" /> Stem
           </button>
 
           <button
             type="button"
-            onClick={() => setScanType('tree')}
+            onClick={() => setScanType('root')}
             className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
-              scanType === 'tree'
+              scanType === 'root'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Trees className="w-3.5 h-3.5" /> Tree
+            <Trees className="w-3.5 h-3.5" /> Root
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setScanType('flower')}
+            className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              scanType === 'flower'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Leaf className="w-3.5 h-3.5" /> Flower
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setScanType('fruit')}
+            className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              scanType === 'fruit'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Leaf className="w-3.5 h-3.5" /> Fruit
           </button>
         </div>
       </div>

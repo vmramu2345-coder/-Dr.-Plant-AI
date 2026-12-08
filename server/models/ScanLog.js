@@ -5,6 +5,17 @@ const scanLogSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  commonPlantName: String,
+  scientificName: String,
+  diagnosisName: String,
+  diagnosisConfidence: {
+    type: Number,
+    min: 0,
+    max: 100,
+  },
+  evidenceObserved: String,
+  uncertainty: String,
+  possibleAlternatives: [String],
   healthStatus: {
     type: String,
     required: true,
@@ -19,6 +30,16 @@ const scanLogSchema = new mongoose.Schema({
   languageUsed: {
     type: String,
     default: 'en',
+  },
+  scanType: {
+    type: String,
+    enum: ['leaf', 'stem', 'root', 'flower', 'fruit'],
+    default: 'leaf',
+  },
+  triage: {
+    soilFeel: { type: String, enum: ['dry', 'moist', 'wet'] },
+    leafAge: { type: String, enum: ['young', 'mature', 'old'] },
+    sunlight: { type: String, enum: ['full_sun', 'partial_shade', 'shade'] },
   },
   careRequirements: {
     water: String,
