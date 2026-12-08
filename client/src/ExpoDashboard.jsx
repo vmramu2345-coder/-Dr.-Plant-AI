@@ -24,6 +24,7 @@ const UI_TEXT = {
     fruit: "Fruit",
     all: "All visible parts",
     allInOne: "All-in-One",
+    allInOneReady: "All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.",
     selectCategory: "Select a category",
     coverageTitle: "Supported Plant Coverage",
     crops: "Crops",
@@ -74,6 +75,7 @@ const UI_TEXT = {
     fruit: "పండు",
     all: "కనిపించే అన్ని భాగాలు",
     allInOne: "అన్నీ ఒకే జాబితాలో",
+    allInOneReady: "ఆల్-ఇన్-వన్ సిద్ధంగా ఉంది. రోగ నిర్ధారణ మరియు సంరక్షణ ప్రణాళిక కోసం ఏదైనా మొక్క చిత్రాన్ని అప్‌లోడ్ చేయండి లేదా తీయండి.",
     selectCategory: "వర్గాన్ని ఎంచుకోండి",
     coverageTitle: "సహాయక మొక్కల కవరేజ్",
     crops: "పంటలు",
@@ -124,6 +126,7 @@ const UI_TEXT = {
     fruit: "फल",
     all: "दिखाई देने वाले सभी भाग",
     allInOne: "सभी एक ही सूची में",
+    allInOneReady: "ऑल-इन-वन तैयार है। निदान और देखभाल योजना के लिए किसी भी पौधे की तस्वीर अपलोड करें या लें।",
     selectCategory: "श्रेणी चुनें",
     coverageTitle: "समर्थित पौधों का कवरेज",
     crops: "फसलें",
@@ -174,6 +177,7 @@ const UI_TEXT = {
     fruit: "பழம்",
     all: "காணக்கூடிய அனைத்து பாகங்களும்",
     allInOne: "அனைத்தும் ஒரே பட்டியலில்",
+    allInOneReady: "ஆல்-இன்-ஒன் தயார். நோய் கண்டறிதல் மற்றும் பராமரிப்பு திட்டத்திற்கு எந்த தாவரப் படத்தையும் பதிவேற்றவும் அல்லது எடுக்கவும்.",
     selectCategory: "வகையைத் தேர்ந்தெடுக்கவும்",
     coverageTitle: "ஆதரிக்கப்படும் தாவரங்கள்",
     crops: "பயிர்கள்",
@@ -224,6 +228,7 @@ const UI_TEXT = {
     fruit: "ಹಣ್ಣು",
     all: "ಕಾಣುವ ಎಲ್ಲಾ ಭಾಗಗಳು",
     allInOne: "ಎಲ್ಲವೂ ಒಂದೇ ಪಟ್ಟಿಯಲ್ಲಿ",
+    allInOneReady: "ಆಲ್-ಇನ್-ಒನ್ ಸಿದ್ಧವಾಗಿದೆ. ರೋಗನಿರ್ಣಯ ಮತ್ತು ಆರೈಕೆ ಯೋಜನೆಗಾಗಿ ಯಾವುದೇ ಸಸ್ಯದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಸೆರೆಹಿಡಿಯಿರಿ.",
     selectCategory: "ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
     coverageTitle: "ಬೆಂಬಲಿತ ಸಸ್ಯ ವ್ಯಾಪ್ತಿ",
     crops: "ಬೆಳೆಗಳು",
@@ -274,6 +279,7 @@ const UI_TEXT = {
     fruit: "പഴം",
     all: "കാണുന്ന എല്ലാ ഭാഗങ്ങളും",
     allInOne: "എല്ലാം ഒരേ പട്ടികയിൽ",
+    allInOneReady: "ഓൾ-ഇൻ-വൺ തയ്യാറാണ്. രോഗനിർണയത്തിനും പരിചരണ പദ്ധതിക്കും ഏതെങ്കിലും ചെടിയുടെ ചിത്രം അപ്‌ലോഡ് ചെയ്യുകയോ പകർത്തുകയോ ചെയ്യുക.",
     selectCategory: "വിഭാഗം തിരഞ്ഞെടുക്കുക",
     coverageTitle: "പിന്തുണയ്ക്കുന്ന സസ്യങ്ങൾ",
     crops: "വിളകൾ",
@@ -709,7 +715,8 @@ export default function ExpoDashboard() {
           <h3 id="coverage-title" className="mb-3 text-sm font-extrabold text-emerald-900">
             {t.coverageTitle}
           </h3>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {selectedCategory !== 'allInOne' && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 text-left">
               <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
                 {t.selectCategory}
@@ -746,14 +753,12 @@ export default function ExpoDashboard() {
                 ))}
               </select>
             </label>
-          </div>
+            </div>
+          )}
           <div className="mt-4 flex justify-center">
             <button
               type="button"
-              onClick={() => updatePlantSelection(
-                'allInOne',
-                CATEGORY_OPTIONS.allInOne.includes(selectedOption) ? selectedOption : 'all'
-              )}
+              onClick={() => updatePlantSelection('allInOne', 'all')}
               aria-pressed={selectedCategory === 'allInOne'}
               disabled={isScanning}
               className={`rounded-xl border px-6 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
@@ -765,6 +770,11 @@ export default function ExpoDashboard() {
               {t.allInOne || 'All-in-One'}
             </button>
           </div>
+          {selectedCategory === 'allInOne' && (
+            <p className="mt-3 text-center text-sm font-medium text-emerald-800">
+              {t.allInOneReady || 'All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.'}
+            </p>
+          )}
         </div>
       </section>
 
