@@ -22,6 +22,8 @@ const UI_TEXT = {
     root: "Root",
     flower: "Flower",
     fruit: "Fruit",
+    all: "All visible parts",
+    selectCategory: "Select a category",
     coverageTitle: "Supported Plant Coverage",
     crops: "Crops",
     cropsExamples: "Rice, wheat, cotton, chilli, tomato, maize, etc.",
@@ -69,6 +71,8 @@ const UI_TEXT = {
     root: "వేరు",
     flower: "పువ్వు",
     fruit: "పండు",
+    all: "కనిపించే అన్ని భాగాలు",
+    selectCategory: "వర్గాన్ని ఎంచుకోండి",
     coverageTitle: "సహాయక మొక్కల కవరేజ్",
     crops: "పంటలు",
     cropsExamples: "వరి, గోధుమ, పత్తి, మిరప, టమాటా, మొక్కజొన్న మొదలైనవి.",
@@ -116,6 +120,8 @@ const UI_TEXT = {
     root: "जड़",
     flower: "फूल",
     fruit: "फल",
+    all: "दिखाई देने वाले सभी भाग",
+    selectCategory: "श्रेणी चुनें",
     coverageTitle: "समर्थित पौधों का कवरेज",
     crops: "फसलें",
     cropsExamples: "धान, गेहूं, कपास, मिर्च, टमाटर, मक्का आदि.",
@@ -163,6 +169,8 @@ const UI_TEXT = {
     root: "வேர்",
     flower: "பூ",
     fruit: "பழம்",
+    all: "காணக்கூடிய அனைத்து பாகங்களும்",
+    selectCategory: "வகையைத் தேர்ந்தெடுக்கவும்",
     coverageTitle: "ஆதரிக்கப்படும் தாவரங்கள்",
     crops: "பயிர்கள்",
     cropsExamples: "நெல், கோதுமை, பருத்தி, மிளகாய், தக்காளி, சோளம் போன்றவை.",
@@ -210,6 +218,8 @@ const UI_TEXT = {
     root: "ಬೇರು",
     flower: "ಹೂವು",
     fruit: "ಹಣ್ಣು",
+    all: "ಕಾಣುವ ಎಲ್ಲಾ ಭಾಗಗಳು",
+    selectCategory: "ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
     coverageTitle: "ಬೆಂಬಲಿತ ಸಸ್ಯ ವ್ಯಾಪ್ತಿ",
     crops: "ಬೆಳೆಗಳು",
     cropsExamples: "ಅಕ್ಕಿ, ಗೋಧಿ, ಹತ್ತಿ, ಮೆಣಸಿನಕಾಯಿ, ಟೊಮೇಟೊ, ಜೋಳ ಇತ್ಯಾದಿ.",
@@ -257,6 +267,8 @@ const UI_TEXT = {
     root: "വേര്",
     flower: "പൂവ്",
     fruit: "പഴം",
+    all: "കാണുന്ന എല്ലാ ഭാഗങ്ങളും",
+    selectCategory: "വിഭാഗം തിരഞ്ഞെടുക്കുക",
     coverageTitle: "പിന്തുണയ്ക്കുന്ന സസ്യങ്ങൾ",
     crops: "വിളകൾ",
     cropsExamples: "നേൽ, ഗോതമ്പ്, പരുത്തി, മുളക്, തക്കാളി, ചോളം.",
@@ -405,6 +417,13 @@ const SPRAY_TEXT = {
   }
 };
 
+const CATEGORY_OPTIONS = {
+  crops: ['Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize'],
+  trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
+  plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
+  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit']
+};
+
 // Web Speech Synthesis Audio Player
 const playVoiceSummary = (speechSummary, languageCode = 'en') => {
   if (!('speechSynthesis' in window)) return;
@@ -428,7 +447,7 @@ const playVoiceSummary = (speechSummary, languageCode = 'en') => {
 
 export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
-  const [scanType, setScanType] = useState('leaf');
+  const [scanType, setScanType] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('crops');
   const [selectedOption, setSelectedOption] = useState('Rice');
   const [isScanning, setIsScanning] = useState(false);
@@ -500,10 +519,27 @@ export default function ExpoDashboard() {
     setIsScanning(false);
     setSelectedCategory('crops');
     setSelectedOption('Rice');
+    setScanType('all');
   }, []);
 
+  const updatePlantSelection = (category, option) => {
+    const nextScanType = category === 'plantParts' ? option : 'all';
+    setSelectedCategory(category);
+    setSelectedOption(option);
+    setScanType(nextScanType);
+    if (currentFile) {
+      executeScan(currentFile, language, nextScanType, category, option);
+    }
+  };
+
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
-  const executeScan = async (file, targetLang, targetType) => {
+  const executeScan = async (
+    file,
+    targetLang,
+    targetType,
+    targetCategory = selectedCategory,
+    targetSelection = selectedOption
+  ) => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setIsScanning(true);
 
@@ -561,7 +597,9 @@ export default function ExpoDashboard() {
           imageBase64: base64Image,
           mimeType: 'image/jpeg',
           language: targetLang || 'en',
-          scanType: targetType || 'leaf'
+          scanType: targetType || 'all',
+          plantCategory: targetCategory,
+          plantSelection: targetSelection
         })
       });
 
@@ -647,82 +685,44 @@ export default function ExpoDashboard() {
           <h3 id="coverage-title" className="mb-3 text-sm font-extrabold text-emerald-900">
             {t.coverageTitle}
           </h3>
-          {(() => {
-            const categoryOptions = {
-              crops: ['Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize'],
-              trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
-              plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
-              plantParts: [
-                { label: 'All', value: 'all' },
-                { label: t.leaf, value: 'leaf' },
-                { label: t.stem, value: 'stem' },
-                { label: t.root, value: 'root' },
-                { label: t.flower, value: 'flower' },
-                { label: t.fruit, value: 'fruit' }
-              ]
-            };
-            const categoryMeta = [
-              { key: 'crops', icon: '🌾', label: t.crops },
-              { key: 'trees', icon: '🌳', label: t.trees },
-              { key: 'plants', icon: '🌱', label: t.plants },
-              { key: 'plantParts', icon: '🍃', label: t.plantParts }
-            ];
-            const options = categoryOptions[selectedCategory];
-
-            return (
-              <>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {categoryMeta.map((category) => (
-                    <button
-                      key={category.key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedCategory(category.key);
-                        const firstOption = categoryOptions[category.key][0];
-                        setSelectedOption(typeof firstOption === 'string' ? firstOption : firstOption.value);
-                        if (category.key === 'plantParts' && typeof firstOption === 'object') {
-                          setScanType(firstOption.value === 'all' ? 'leaf' : firstOption.value);
-                        }
-                      }}
-                      className={`rounded-xl border px-3 py-2 text-sm font-bold transition ${
-                        selectedCategory === category.key
-                          ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400'
-                      }`}
-                    >
-                      <span className="mr-1">{category.icon}</span>{category.label}
-                    </button>
-                  ))}
-                </div>
-                <h4 className="mt-4 mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
-                  {t.selectOption}
-                </h4>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {options.map((option) => {
-                    const label = typeof option === 'string' ? option : option.label;
-                    const value = typeof option === 'string' ? option : option.value;
-                    return (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => {
-                          setSelectedOption(value);
-                          if (selectedCategory === 'plantParts') setScanType(value === 'all' ? 'leaf' : value);
-                        }}
-                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-                          selectedOption === value
-                            ? 'border-emerald-700 bg-emerald-100 text-emerald-900'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            );
-          })()}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-left">
+              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                {t.selectCategory}
+              </span>
+              <select
+                value={selectedCategory}
+                onChange={(event) => {
+                  const category = event.target.value;
+                  updatePlantSelection(category, CATEGORY_OPTIONS[category][0]);
+                }}
+                disabled={isScanning}
+                className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:opacity-60"
+              >
+                <option value="crops">{t.crops}</option>
+                <option value="trees">{t.trees}</option>
+                <option value="plants">{t.plants}</option>
+                <option value="plantParts">{t.plantParts}</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-left">
+              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                {t.selectOption}
+              </span>
+              <select
+                value={selectedOption}
+                onChange={(event) => updatePlantSelection(selectedCategory, event.target.value)}
+                disabled={isScanning}
+                className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:opacity-60"
+              >
+                {CATEGORY_OPTIONS[selectedCategory].map((option) => (
+                  <option key={option} value={option}>
+                    {t[option] || option}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
       </section>
 

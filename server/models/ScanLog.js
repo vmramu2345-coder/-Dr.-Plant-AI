@@ -33,9 +33,14 @@ const scanLogSchema = new mongoose.Schema({
   },
   scanType: {
     type: String,
-    enum: ['leaf', 'stem', 'root', 'flower', 'fruit'],
+    enum: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
     default: 'leaf',
   },
+  plantCategory: {
+    type: String,
+    enum: ['crops', 'trees', 'plants', 'plantParts'],
+  },
+  plantSelection: String,
   triage: {
     soilFeel: { type: String, enum: ['dry', 'moist', 'wet'] },
     leafAge: { type: String, enum: ['young', 'mature', 'old'] },
