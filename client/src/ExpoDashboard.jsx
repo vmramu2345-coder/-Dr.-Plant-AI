@@ -731,30 +731,37 @@ export default function ExpoDashboard() {
             </button>
           </div>
           {selectedCategory !== 'allInOne' && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-left">
-              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            <>
+              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
                 {t.selectCategory}
-              </span>
-              <select
-                value={selectedCategory}
-                onChange={(event) => {
-                  const category = event.target.value;
-                  updatePlantSelection(category, CATEGORY_OPTIONS[category][0]);
-                }}
-                disabled={isScanning}
-                className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:opacity-60"
-              >
-                <option value="crops">{t.crops}</option>
-                <option value="trees">{t.trees}</option>
-                <option value="plants">{t.plants}</option>
-                <option value="plantParts">{t.plantParts}</option>
-              </select>
-            </label>
-            <label className="flex flex-col gap-1.5 text-left">
-              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                {t.selectOption}
-              </span>
+              </h4>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { key: 'crops', icon: '🌾', label: t.crops },
+                  { key: 'trees', icon: '🌳', label: t.trees },
+                  { key: 'plants', icon: '🌱', label: t.plants },
+                  { key: 'plantParts', icon: '🍃', label: t.plantParts }
+                ].map((category) => (
+                  <button
+                    key={category.key}
+                    type="button"
+                    onClick={() => updatePlantSelection(category.key, CATEGORY_OPTIONS[category.key][0])}
+                    aria-pressed={selectedCategory === category.key}
+                    disabled={isScanning}
+                    className={`rounded-xl border px-3 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                      selectedCategory === category.key
+                        ? 'border-emerald-600 bg-emerald-600 text-white'
+                        : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400'
+                    }`}
+                  >
+                    <span className="mr-1">{category.icon}</span>{category.label}
+                  </button>
+                ))}
+              </div>
+              <label className="mt-4 flex flex-col gap-1.5 text-left">
+                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {t.selectOption}
+                </span>
               <select
                 value={selectedOption}
                 onChange={(event) => updatePlantSelection(selectedCategory, event.target.value)}
@@ -767,8 +774,8 @@ export default function ExpoDashboard() {
                   </option>
                 ))}
               </select>
-            </label>
-            </div>
+              </label>
+            </>
           )}
           {selectedCategory === 'allInOne' && (
             <p className="mt-3 text-center text-sm font-medium text-emerald-800">
