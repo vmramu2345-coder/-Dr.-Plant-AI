@@ -23,6 +23,7 @@ const UI_TEXT = {
     flower: "Flower",
     fruit: "Fruit",
     all: "All visible parts",
+    allInOne: "All-in-One",
     selectCategory: "Select a category",
     coverageTitle: "Supported Plant Coverage",
     crops: "Crops",
@@ -72,6 +73,7 @@ const UI_TEXT = {
     flower: "పువ్వు",
     fruit: "పండు",
     all: "కనిపించే అన్ని భాగాలు",
+    allInOne: "అన్నీ ఒకే జాబితాలో",
     selectCategory: "వర్గాన్ని ఎంచుకోండి",
     coverageTitle: "సహాయక మొక్కల కవరేజ్",
     crops: "పంటలు",
@@ -121,6 +123,7 @@ const UI_TEXT = {
     flower: "फूल",
     fruit: "फल",
     all: "दिखाई देने वाले सभी भाग",
+    allInOne: "सभी एक ही सूची में",
     selectCategory: "श्रेणी चुनें",
     coverageTitle: "समर्थित पौधों का कवरेज",
     crops: "फसलें",
@@ -170,6 +173,7 @@ const UI_TEXT = {
     flower: "பூ",
     fruit: "பழம்",
     all: "காணக்கூடிய அனைத்து பாகங்களும்",
+    allInOne: "அனைத்தும் ஒரே பட்டியலில்",
     selectCategory: "வகையைத் தேர்ந்தெடுக்கவும்",
     coverageTitle: "ஆதரிக்கப்படும் தாவரங்கள்",
     crops: "பயிர்கள்",
@@ -219,6 +223,7 @@ const UI_TEXT = {
     flower: "ಹೂವು",
     fruit: "ಹಣ್ಣು",
     all: "ಕಾಣುವ ಎಲ್ಲಾ ಭಾಗಗಳು",
+    allInOne: "ಎಲ್ಲವೂ ಒಂದೇ ಪಟ್ಟಿಯಲ್ಲಿ",
     selectCategory: "ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
     coverageTitle: "ಬೆಂಬಲಿತ ಸಸ್ಯ ವ್ಯಾಪ್ತಿ",
     crops: "ಬೆಳೆಗಳು",
@@ -268,6 +273,7 @@ const UI_TEXT = {
     flower: "പൂവ്",
     fruit: "പഴം",
     all: "കാണുന്ന എല്ലാ ഭാഗങ്ങളും",
+    allInOne: "എല്ലാം ഒരേ പട്ടികയിൽ",
     selectCategory: "വിഭാഗം തിരഞ്ഞെടുക്കുക",
     coverageTitle: "പിന്തുണയ്ക്കുന്ന സസ്യങ്ങൾ",
     crops: "വിളകൾ",
@@ -426,7 +432,17 @@ const CATEGORY_OPTIONS = {
   ],
   trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
   plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
-  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit']
+  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
+  allInOne: [
+    'all',
+    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
+    'Barley', 'Sorghum', 'Pearl millet', 'Finger millet', 'Sugarcane',
+    'Potato', 'Onion', 'Soybean', 'Groundnut', 'Chickpea', 'Lentil',
+    'Mustard', 'Sunflower',
+    'Mango', 'Neem', 'Coconut', 'Banana', 'Guava',
+    'Indoor', 'Garden', 'Medicinal', 'Ornamental',
+    'leaf', 'stem', 'root', 'flower', 'fruit'
+  ]
 };
 
 // Web Speech Synthesis Audio Player
@@ -528,7 +544,10 @@ export default function ExpoDashboard() {
   }, []);
 
   const updatePlantSelection = (category, option) => {
-    const nextScanType = category === 'plantParts' ? option : 'all';
+    const nextScanType = category === 'plantParts'
+      || (category === 'allInOne' && CATEGORY_OPTIONS.plantParts.includes(option))
+      ? option
+      : 'all';
     setSelectedCategory(category);
     setSelectedOption(option);
     setScanType(nextScanType);
@@ -708,6 +727,7 @@ export default function ExpoDashboard() {
                 <option value="trees">{t.trees}</option>
                 <option value="plants">{t.plants}</option>
                 <option value="plantParts">{t.plantParts}</option>
+                <option value="allInOne">{t.allInOne}</option>
               </select>
             </label>
             <label className="flex flex-col gap-1.5 text-left">

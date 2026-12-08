@@ -40,13 +40,24 @@ const PLANT_CATEGORIES = {
   ],
   trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
   plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
-  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit']
+  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
+  allInOne: [
+    'all',
+    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
+    'Barley', 'Sorghum', 'Pearl millet', 'Finger millet', 'Sugarcane',
+    'Potato', 'Onion', 'Soybean', 'Groundnut', 'Chickpea', 'Lentil',
+    'Mustard', 'Sunflower',
+    'Mango', 'Neem', 'Coconut', 'Banana', 'Guava',
+    'Indoor', 'Garden', 'Medicinal', 'Ornamental',
+    'leaf', 'stem', 'root', 'flower', 'fruit'
+  ]
 };
 const PLANT_CATEGORY_LABELS = {
   crops: 'crop',
   trees: 'tree',
   plants: 'plant type',
-  plantParts: 'plant part'
+  plantParts: 'plant part',
+  allInOne: 'plant, crop, tree, or plant part'
 };
 const TRIAGE_CHOICES = {
   soilFeel: ['dry', 'moist', 'wet'],
@@ -146,8 +157,13 @@ app.post('/api/scan', async (req, res) => {
       flower: 'Focus on visible flowers, including petals, buds, blossoms, discoloration, spots, wilting, rot, pests, and abnormal growth.',
       fruit: 'Focus on visible fruits, including spots, lesions, rot, cracking, discoloration, pests, deformation, and premature drop.'
     };
+    const selectedPlantKind = plantCategory === 'allInOne'
+      ? Object.keys(PLANT_CATEGORIES).find((category) => (
+        category !== 'allInOne' && PLANT_CATEGORIES[category].includes(plantSelection)
+      ))
+      : plantCategory;
     const selectedPlantContext = plantCategory && plantSelection
-      ? `The user selected ${PLANT_CATEGORY_LABELS[plantCategory]} "${plantSelection}". Use this as a clue, but verify it against the image. If the image conflicts with the selection, describe the mismatch and do not assume the selected plant is present.`
+      ? `The user selected ${PLANT_CATEGORY_LABELS[selectedPlantKind]} "${plantSelection}". Use this as a clue, but verify it against the image. If the image conflicts with the selection, describe the mismatch and do not assume the selected plant is present.`
       : 'No plant category or selection was provided.';
     const triageContext = [
       ['Soil feel', normalizedTriage.soilFeel],

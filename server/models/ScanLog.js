@@ -38,7 +38,7 @@ const scanLogSchema = new mongoose.Schema({
   },
   plantCategory: {
     type: String,
-    enum: ['crops', 'trees', 'plants', 'plantParts'],
+    enum: ['crops', 'trees', 'plants', 'plantParts', 'allInOne'],
   },
   plantSelection: String,
   triage: {
