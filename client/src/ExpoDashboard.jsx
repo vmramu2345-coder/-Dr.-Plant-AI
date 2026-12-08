@@ -528,6 +528,8 @@ const playVoiceSummary = (speechSummary, languageCode = 'en') => {
 export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
   const [scanType, setScanType] = useState('leaf');
+  const [selectedCategory, setSelectedCategory] = useState('crops');
+  const [selectedOption, setSelectedOption] = useState('Rice');
   const [isScanning, setIsScanning] = useState(false);
   const [scanResult, setScanResult] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
@@ -604,6 +606,8 @@ export default function ExpoDashboard() {
     setScanResult(null);
     setCurrentFile(null);
     setIsScanning(false);
+    setSelectedCategory('crops');
+    setSelectedOption('Rice');
   }, []);
 
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
@@ -810,12 +814,78 @@ export default function ExpoDashboard() {
           <h3 id="coverage-title" className="mb-3 text-sm font-extrabold text-emerald-900">
             {t.coverageTitle}
           </h3>
-          <ul className="grid gap-2 text-sm text-slate-800 sm:grid-cols-2">
-            <li><span className="mr-1">🌾</span><strong>{t.crops}:</strong> {t.cropsExamples}</li>
-            <li><span className="mr-1">🌳</span><strong>{t.trees}:</strong> {t.treesExamples}</li>
-            <li><span className="mr-1">🌱</span><strong>{t.plants}:</strong> {t.plantsExamples}</li>
-            <li><span className="mr-1">🍃</span><strong>{t.plantParts}:</strong> {t.plantPartsExamples}</li>
-          </ul>
+          {(() => {
+            const categoryOptions = {
+              crops: ['Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize'],
+              trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
+              plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
+              plantParts: [
+                { label: t.leaf, value: 'leaf' },
+                { label: t.stem, value: 'stem' },
+                { label: t.root, value: 'root' },
+                { label: t.flower, value: 'flower' },
+                { label: t.fruit, value: 'fruit' }
+              ]
+            };
+            const categoryMeta = [
+              { key: 'crops', icon: '🌾', label: t.crops },
+              { key: 'trees', icon: '🌳', label: t.trees },
+              { key: 'plants', icon: '🌱', label: t.plants },
+              { key: 'plantParts', icon: '🍃', label: t.plantParts }
+            ];
+            const options = categoryOptions[selectedCategory];
+
+            return (
+              <>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {categoryMeta.map((category) => (
+                    <button
+                      key={category.key}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(category.key);
+                        const firstOption = categoryOptions[category.key][0];
+                        setSelectedOption(typeof firstOption === 'string' ? firstOption : firstOption.value);
+                        if (category.key === 'plantParts' && typeof firstOption === 'object') {
+                          setScanType(firstOption.value);
+                        }
+                      }}
+                      className={`rounded-xl border px-3 py-2 text-sm font-bold transition ${
+                        selectedCategory === category.key
+                          ? 'border-emerald-600 bg-emerald-600 text-white'
+                          : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400'
+                      }`}
+                    >
+                      <span className="mr-1">{category.icon}</span>{category.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {options.map((option) => {
+                    const label = typeof option === 'string' ? option : option.label;
+                    const value = typeof option === 'string' ? option : option.value;
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => {
+                          setSelectedOption(value);
+                          if (selectedCategory === 'plantParts') setScanType(value);
+                        }}
+                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                          selectedOption === value
+                            ? 'border-emerald-700 bg-emerald-100 text-emerald-900'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            );
+          })()}
         </div>
       </section>
 
