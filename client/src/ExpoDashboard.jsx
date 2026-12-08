@@ -418,7 +418,12 @@ const SPRAY_TEXT = {
 };
 
 const CATEGORY_OPTIONS = {
-  crops: ['Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize'],
+  crops: [
+    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
+    'Barley', 'Sorghum', 'Pearl millet', 'Finger millet', 'Sugarcane',
+    'Potato', 'Onion', 'Soybean', 'Groundnut', 'Chickpea', 'Lentil',
+    'Mustard', 'Sunflower'
+  ],
   trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
   plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
   plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit']
