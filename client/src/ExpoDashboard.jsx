@@ -475,8 +475,8 @@ const playVoiceSummary = (speechSummary, languageCode = 'en') => {
 export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
   const [scanType, setScanType] = useState('all');
-  const [selectedCategory, setSelectedCategory] = useState('crops');
-  const [selectedOption, setSelectedOption] = useState('Rice');
+  const [selectedCategory, setSelectedCategory] = useState('allInOne');
+  const [selectedOption, setSelectedOption] = useState('all');
   const [isScanning, setIsScanning] = useState(false);
   const [scanResult, setScanResult] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
@@ -544,8 +544,8 @@ export default function ExpoDashboard() {
     setScanResult(null);
     setCurrentFile(null);
     setIsScanning(false);
-    setSelectedCategory('crops');
-    setSelectedOption('Rice');
+    setSelectedCategory('allInOne');
+    setSelectedOption('all');
     setScanType('all');
   }, []);
 
