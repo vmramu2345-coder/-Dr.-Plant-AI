@@ -715,6 +715,21 @@ export default function ExpoDashboard() {
           <h3 id="coverage-title" className="mb-3 text-sm font-extrabold text-emerald-900">
             {t.coverageTitle}
           </h3>
+          <div className="mb-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => updatePlantSelection('allInOne', 'all')}
+              aria-pressed={selectedCategory === 'allInOne'}
+              disabled={isScanning}
+              className={`rounded-xl border px-6 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                selectedCategory === 'allInOne'
+                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
+                  : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
+              }`}
+            >
+              {t.allInOne || 'All-in-One'}
+            </button>
+          </div>
           {selectedCategory !== 'allInOne' && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 text-left">
@@ -755,21 +770,6 @@ export default function ExpoDashboard() {
             </label>
             </div>
           )}
-          <div className="mt-4 flex justify-center">
-            <button
-              type="button"
-              onClick={() => updatePlantSelection('allInOne', 'all')}
-              aria-pressed={selectedCategory === 'allInOne'}
-              disabled={isScanning}
-              className={`rounded-xl border px-6 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                selectedCategory === 'allInOne'
-                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
-                  : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
-              }`}
-            >
-              {t.allInOne || 'All-in-One'}
-            </button>
-          </div>
           {selectedCategory === 'allInOne' && (
             <p className="mt-3 text-center text-sm font-medium text-emerald-800">
               {t.allInOneReady || 'All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.'}
