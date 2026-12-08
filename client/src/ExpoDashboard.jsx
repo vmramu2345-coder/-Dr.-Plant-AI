@@ -826,7 +826,9 @@ export default function ExpoDashboard() {
                 <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-4 text-emerald-600">
                   <ScanLine className={`w-8 h-8 ${isScanning ? 'animate-pulse' : ''}`} />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-1">{t.scanTitle} {t[scanType]}</h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-1">
+                  {t.scanTitle}{scanType !== 'all' && t[scanType] ? ` ${t[scanType]}` : ''}
+                </h3>
                 <p className="text-xs text-slate-500 mb-6 max-w-xs">{t.scanSub}</p>
 
                 <input
