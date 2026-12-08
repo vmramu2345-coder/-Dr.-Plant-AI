@@ -31,6 +31,7 @@ const UI_TEXT = {
     plantsExamples: "Indoor, garden, medicinal and ornamental plants.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
+    selectOption: "Select an option",
     scans: "Total Scans",
     healthy: "Healthy",
     diseased: "Diseased",
@@ -77,6 +78,7 @@ const UI_TEXT = {
     plantsExamples: "ఇండోర్, గార్డెన్, ఔషధ మరియు అలంకరణ మొక్కలు.",
     plantParts: "మొక్క భాగాలు",
     plantPartsExamples: "ఆకులు, కాండాలు, వేర్లు, పువ్వులు మరియు పండ్లు.",
+    selectOption: "ఒక ఎంపికను ఎంచుకోండి",
     scans: "మొత్తం స్కాన్‌లు",
     healthy: "ఆరోగ్యకరమైనవి",
     diseased: "వ్యాధిగ్రస్తులు",
@@ -123,6 +125,7 @@ const UI_TEXT = {
     plantsExamples: "घर के अंदर, बगीचे, औषधीय और सजावटी पौधे.",
     plantParts: "पौधे के भाग",
     plantPartsExamples: "पत्तियां, तना, जड़ें, फूल और फल.",
+    selectOption: "एक विकल्प चुनें",
     scans: "कुल स्कैन",
     healthy: "स्वस्थ",
     diseased: "रोगग्रस्त",
@@ -169,6 +172,7 @@ const UI_TEXT = {
     plantsExamples: "உள்தோட்டம், தோட்டம், மருத்துவ மற்றும் அலங்காரத் தாவரங்கள்.",
     plantParts: "தாவரப் பகுதிகள்",
     plantPartsExamples: "இலைகள், தண்டுகள், வேர்கள், பூக்கள் மற்றும் பழங்கள்.",
+    selectOption: "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
     scans: "மொத்த ஸ்கேன்கள்",
     healthy: "ஆரோக்கியமானது",
     diseased: "பாதிக்கப்பட்டது",
@@ -215,6 +219,7 @@ const UI_TEXT = {
     plantsExamples: "ಒಳಾಂಗಣ, ತೋಟ, ಔಷಧೀಯ ಮತ್ತು ಅಲಂಕಾರಿಕ ಸಸ್ಯಗಳು.",
     plantParts: "ಸಸ್ಯ ಭಾಗಗಳು",
     plantPartsExamples: "ಎಲೆಗಳು, ಕಾಂಡಗಳು, ಬೇರುಗಳು, ಹೂಗಳು ಮತ್ತು ಹಣ್ಣುಗಳು.",
+    selectOption: "ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
     scans: "ಒಟ್ಟು ಸ್ಕ್ಯಾನ್‌ಗಳು",
     healthy: "ಆರೋಗ್ಯಕರ",
     diseased: "ರೋಗಗ್ರಸ್ತ",
@@ -261,6 +266,7 @@ const UI_TEXT = {
     plantsExamples: "ഉപരിതല, തോട്ടം, ഔഷധ, അലങ്കാര സസ്യങ്ങൾ.",
     plantParts: "സസ്യഭാഗങ്ങൾ",
     plantPartsExamples: "ഇലകൾ, തണ്ടുകൾ, വേരുകൾ, പൂവുകൾ, പഴങ്ങൾ.",
+    selectOption: "ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക",
     scans: "ആകെ സ്കാനുകൾ",
     healthy: "ആരോഗ്യമുള്ളവ",
     diseased: "രോഗബാധിതമായവ",
@@ -285,111 +291,6 @@ const UI_TEXT = {
     prevention: "പ്രതിരോധ നടപടികൾ",
     noData: "വിവരങ്ങൾ ലഭ്യമല്ല",
     closeCam: "ക്യാമറ അടയ്ക്കുക"
-  }
-};
-
-const TRIAGE_TEXT = {
-  en: {
-    title: "3-Tap Smart Triage (Optional)",
-    notSelected: "Not selected",
-    soilFeel: "Soil feel",
-    leafAge: "Leaf age",
-    sunlight: "Sunlight",
-    dry: "Dry",
-    moist: "Moist",
-    wet: "Wet",
-    young: "Young",
-    mature: "Mature",
-    old: "Old",
-    fullSun: "Full sun",
-    partialShade: "Partial shade",
-    shade: "Shade",
-    reanalyze: "Re-analyze with selected details"
-  },
-  te: {
-    title: "3-ట్యాప్ స్మార్ట్ ట్రయాజ్ (ఐచ్ఛికం)",
-    notSelected: "ఎంచుకోలేదు",
-    soilFeel: "నేల తేమ",
-    leafAge: "ఆకు వయస్సు",
-    sunlight: "సూర్యకాంతి",
-    dry: "పొడి",
-    moist: "తేమగా",
-    wet: "తడిగా",
-    young: "చిన్న",
-    mature: "పరిపక్వ",
-    old: "పాత",
-    fullSun: "పూర్తి ఎండ",
-    partialShade: "పాక్షిక నీడ",
-    shade: "నీడ",
-    reanalyze: "ఎంచుకున్న వివరాలతో మళ్లీ విశ్లేషించండి"
-  },
-  hi: {
-    title: "3-टैप स्मार्ट ट्रायेज (वैकल्पिक)",
-    notSelected: "चयन नहीं किया",
-    soilFeel: "मिट्टी की नमी",
-    leafAge: "पत्ती की आयु",
-    sunlight: "धूप",
-    dry: "सूखी",
-    moist: "नम",
-    wet: "गीली",
-    young: "नई",
-    mature: "परिपक्व",
-    old: "पुरानी",
-    fullSun: "पूरी धूप",
-    partialShade: "आंशिक छाया",
-    shade: "छाया",
-    reanalyze: "चुने गए विवरणों के साथ फिर से विश्लेषण करें"
-  },
-  ta: {
-    title: "3-தொடு ஸ்மார்ட் ட்ரையாஜ் (விருப்பம்)",
-    notSelected: "தேர்வு செய்யப்படவில்லை",
-    soilFeel: "மண்ணின் ஈரப்பதம்",
-    leafAge: "இலையின் வயது",
-    sunlight: "சூரிய ஒளி",
-    dry: "உலர்ந்த",
-    moist: "ஈரமான",
-    wet: "நனைந்த",
-    young: "இளம்",
-    mature: "முதிர்ந்த",
-    old: "பழைய",
-    fullSun: "நேரடி சூரிய ஒளி",
-    partialShade: "பகுதி நிழல்",
-    shade: "நிழல்",
-    reanalyze: "தேர்ந்தெடுத்த விவரங்களுடன் மீண்டும் பகுப்பாய்வு செய்"
-  },
-  kn: {
-    title: "3-ಟ್ಯಾಪ್ ಸ್ಮಾರ್ಟ್ ಟ್ರಯಾಜ್ (ಐಚ್ಛಿಕ)",
-    notSelected: "ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ",
-    soilFeel: "ಮಣ್ಣಿನ ತೇವಾಂಶ",
-    leafAge: "ಎಲೆಯ ವಯಸ್ಸು",
-    sunlight: "ಸೂರ್ಯನ ಬೆಳಕು",
-    dry: "ಒಣ",
-    moist: "ತೇವ",
-    wet: "ಒದ್ದೆ",
-    young: "ಎಳೆಯ",
-    mature: "ಪಕ್ವ",
-    old: "ಹಳೆಯ",
-    fullSun: "ಪೂರ್ಣ ಬಿಸಿಲು",
-    partialShade: "ಭಾಗಶಃ ನೆರಳು",
-    shade: "ನೆರಳು",
-    reanalyze: "ಆಯ್ಕೆ ಮಾಡಿದ ವಿವರಗಳೊಂದಿಗೆ ಮರು ವಿಶ್ಲೇಷಿಸಿ"
-  },
-  ml: {
-    title: "3-ടാപ്പ് സ്മാർട്ട് ട്രയാജ് (ഐച്ഛികം)",
-    notSelected: "തിരഞ്ഞെടുത്തിട്ടില്ല",
-    soilFeel: "മണ്ണിന്റെ ഈർപ്പം",
-    leafAge: "ഇലയുടെ പ്രായം",
-    sunlight: "സൂര്യപ്രകാശം",
-    dry: "ഉണങ്ങിയത്",
-    moist: "ഈർപ്പമുള്ളത്",
-    wet: "നനഞ്ഞത്",
-    young: "ഇളം",
-    mature: "മുതിർന്ന",
-    old: "പഴയ",
-    fullSun: "നേരിട്ടുള്ള സൂര്യപ്രകാശം",
-    partialShade: "ഭാഗിക തണൽ",
-    shade: "തണൽ",
-    reanalyze: "തിരഞ്ഞെടുത്ത വിവരങ്ങൾ ഉപയോഗിച്ച് വീണ്ടും വിശകലനം ചെയ്യുക"
   }
 };
 
@@ -534,7 +435,6 @@ export default function ExpoDashboard() {
   const [scanResult, setScanResult] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
-  const [triage, setTriage] = useState({ soilFeel: '', leafAge: '', sunlight: '' });
   const [sprayType, setSprayType] = useState('organic');
   const [sprayerSizeMl, setSprayerSizeMl] = useState(1000);
   const [doseRates, setDoseRates] = useState({ organic: '5', chemical: '' });
@@ -543,7 +443,6 @@ export default function ExpoDashboard() {
   const [stats, setStats] = useState({ totalScans: 0, healthyCount: 0, diseasedCount: 0, accuracyRate: 96 });
 
   const t = UI_TEXT[language] || UI_TEXT.en;
-  const triageText = TRIAGE_TEXT[language] || TRIAGE_TEXT.en;
   const sprayText = SPRAY_TEXT[language] || SPRAY_TEXT.en;
   const fileInputRef = useRef(null);
   const availableSprays = [
@@ -593,13 +492,6 @@ export default function ExpoDashboard() {
     }
   };
 
-  const handleScanTypeChange = async (type) => {
-    setScanType(type);
-    if (currentFile) {
-      await executeScan(currentFile, language, type);
-    }
-  };
-
   const handleResetScan = useCallback(() => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setIsCameraOpen(false);
@@ -611,7 +503,7 @@ export default function ExpoDashboard() {
   }, []);
 
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
-  const executeScan = async (file, targetLang, targetType, targetTriage = triage) => {
+  const executeScan = async (file, targetLang, targetType) => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setIsScanning(true);
 
@@ -669,8 +561,7 @@ export default function ExpoDashboard() {
           imageBase64: base64Image,
           mimeType: 'image/jpeg',
           language: targetLang || 'en',
-          scanType: targetType || 'leaf',
-          triage: targetTriage
+          scanType: targetType || 'leaf'
         })
       });
 
@@ -803,7 +694,10 @@ export default function ExpoDashboard() {
                     </button>
                   ))}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <h4 className="mt-4 mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {t.selectOption}
+                </h4>
+                <div className="flex flex-wrap gap-2">
                   {options.map((option) => {
                     const label = typeof option === 'string' ? option : option.label;
                     const value = typeof option === 'string' ? option : option.value;
@@ -861,67 +755,8 @@ export default function ExpoDashboard() {
       {/* Main Container */}
       <main className="flex-1 p-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6" id="pdf-report-area">
         
-        {/* Left Section - Scanner Controls */}
+        {/* Scanner Controls */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-emerald-100 shadow-sm">
-            <h3 className="mb-3 text-sm font-bold text-slate-800">{triageText.title}</h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {[
-                {
-                  key: 'soilFeel',
-                  label: triageText.soilFeel,
-                  options: [
-                    { value: 'dry', label: triageText.dry },
-                    { value: 'moist', label: triageText.moist },
-                    { value: 'wet', label: triageText.wet }
-                  ]
-                },
-                {
-                  key: 'leafAge',
-                  label: triageText.leafAge,
-                  options: [
-                    { value: 'young', label: triageText.young },
-                    { value: 'mature', label: triageText.mature },
-                    { value: 'old', label: triageText.old }
-                  ]
-                },
-                {
-                  key: 'sunlight',
-                  label: triageText.sunlight,
-                  options: [
-                    { value: 'full_sun', label: triageText.fullSun },
-                    { value: 'partial_shade', label: triageText.partialShade },
-                    { value: 'shade', label: triageText.shade }
-                  ]
-                }
-              ].map(({ key, label, options }) => (
-                <label key={key} className="flex flex-col gap-1 text-left">
-                  <span className="text-xs font-semibold text-slate-600">{label}</span>
-                  <select
-                    value={triage[key]}
-                    onChange={(event) => setTriage((current) => ({ ...current, [key]: event.target.value }))}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-                  >
-                    <option value="">{triageText.notSelected}</option>
-                    {options.map((option) => (
-                      <option key={option.value} value={option.value}>{option.label}</option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-            </div>
-            {currentFile && (
-              <button
-                type="button"
-                onClick={() => executeScan(currentFile, language, scanType, triage)}
-                disabled={isScanning}
-                className="mt-4 w-full rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isScanning ? t.scanning : triageText.reanalyze}
-              </button>
-            )}
-          </div>
-
           <div className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col items-center justify-center text-center">
             
             {/* Embedded Live Scanner Component */}
