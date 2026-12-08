@@ -717,49 +717,6 @@ export default function ExpoDashboard() {
         />
       </div>
 
-      <section className="mx-3 mt-3 rounded-2xl bg-emerald-950 px-4 py-5 text-white shadow-md sm:mx-6 sm:px-6">
-        <div className="text-center">
-          <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold sm:text-xl">
-            <Leaf className="h-5 w-5 text-lime-400" />
-            AI PLANT DOCTOR
-          </h2>
-          <p className="mt-2 text-sm font-bold tracking-wide text-emerald-300 sm:text-base">
-            PLANT HEALTH SCANNER
-          </p>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {[
-            { type: 'leaf', image: '/assets/leaf-card.jpg', alt: 'Leaf scan option' },
-            { type: 'stem', image: '/assets/stem-card.jpg', alt: 'Stem scan option' },
-            { type: 'root', image: '/assets/root-card.jpg', alt: 'Root scan option' }
-          ].map(({ type, image, alt }) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => handleScanTypeChange(type)}
-              disabled={isScanning}
-              aria-pressed={scanType === type}
-              aria-label={t[type]}
-              className={`mx-auto w-full max-w-[125px] overflow-hidden rounded-xl border-2 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 ${
-                scanType === type ? 'border-lime-300 shadow-lg shadow-emerald-950/40' : 'border-white/80'
-              }`}
-            >
-              <span className="relative block">
-                <img src={image} alt={alt} className="block h-auto w-full" />
-                <span className="absolute inset-x-1 bottom-1 flex h-5 items-center justify-center bg-white text-sm font-extrabold uppercase tracking-wide text-emerald-950">
-                  {t[type]}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <p className="mt-4 text-center text-sm font-semibold text-white/90">
-          Scan · Diagnose · Protect · Grow
-        </p>
-      </section>
-
       {/* Header Bar */}
       <header className="bg-white/80 backdrop-blur-md border-b border-emerald-100/80 px-6 py-4 flex flex-wrap items-center justify-end gap-4 shadow-sm">
         {/* Action Controls */}
@@ -773,21 +730,6 @@ export default function ExpoDashboard() {
               {t.newScan}
             </button>
           )}
-
-          {/* Target Type Toggle */}
-          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
-            {['leaf', 'stem', 'root', 'flower', 'fruit'].map((type) => (
-              <button
-                key={type}
-                onClick={() => handleScanTypeChange(type)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
-                  scanType === type ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {t[type]}
-              </button>
-            ))}
-          </div>
 
           {/* Multilingual Selector */}
           <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shadow-inner">
@@ -820,6 +762,7 @@ export default function ExpoDashboard() {
               trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
               plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
               plantParts: [
+                { label: 'All', value: 'all' },
                 { label: t.leaf, value: 'leaf' },
                 { label: t.stem, value: 'stem' },
                 { label: t.root, value: 'root' },
@@ -847,7 +790,7 @@ export default function ExpoDashboard() {
                         const firstOption = categoryOptions[category.key][0];
                         setSelectedOption(typeof firstOption === 'string' ? firstOption : firstOption.value);
                         if (category.key === 'plantParts' && typeof firstOption === 'object') {
-                          setScanType(firstOption.value);
+                          setScanType(firstOption.value === 'all' ? 'leaf' : firstOption.value);
                         }
                       }}
                       className={`rounded-xl border px-3 py-2 text-sm font-bold transition ${
@@ -870,7 +813,7 @@ export default function ExpoDashboard() {
                         type="button"
                         onClick={() => {
                           setSelectedOption(value);
-                          if (selectedCategory === 'plantParts') setScanType(value);
+                          if (selectedCategory === 'plantParts') setScanType(value === 'all' ? 'leaf' : value);
                         }}
                         className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                           selectedOption === value
