@@ -101,9 +101,9 @@ app.get('/api/stats', async (req, res) => {
 
 // POST Route: Process plant image scanning via Base64
 app.post('/api/scan', async (req, res) => {
-  await connectDB();
-
   try {
+    await connectDB();
+
     const {
       imageBase64,
       mimeType = 'image/jpeg',
