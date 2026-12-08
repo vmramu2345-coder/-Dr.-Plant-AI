@@ -299,8 +299,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   }
 });
 
-// Local development fallback runner (Ignored by Vercel serverless runtime)
-if (process.env.NODE_ENV !== 'production') {
+// Vercel invokes the exported app; other hosts need a listening server.
+if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, async () => {
     console.log(`🚀 Dr. Plant AI Server listening locally on port ${PORT}`);
