@@ -654,19 +654,19 @@ export default function ExpoDashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/80 via-teal-50/30 to-slate-100 text-slate-800 flex flex-col font-sans">
-      <div className="grid grid-cols-[72px_1fr_48px] sm:grid-cols-[112px_1fr_64px] items-center gap-3 bg-white/80 px-4 py-2 border-t-4 border-blue-800">
+      <div className="grid grid-cols-[72px_1fr_48px] sm:grid-cols-[112px_1fr_64px] items-center gap-3 bg-white/80 px-4 py-3 border-t-4 border-blue-800">
         <img
           src="/assets/school-logo-left.png"
           alt="First Among Equals logo"
-          className="h-10 w-[72px] object-contain justify-self-start sm:h-12 sm:w-28"
+          className="h-12 w-[72px] object-contain justify-self-start sm:h-14 sm:w-28"
         />
-        <h2 className="justify-self-center rounded-lg bg-emerald-700 px-3 py-1.5 text-center text-xs sm:text-lg font-extrabold tracking-wide text-white">
+        <h2 className="justify-self-center rounded-lg bg-emerald-700 px-3 py-2 text-center text-xs sm:text-lg font-extrabold tracking-wide text-white">
           MONTESSORI INDUS RESIDENTIAL SCHOOL
         </h2>
         <img
-          src="/assets/school-logo-right.png"
+          src="/assets/school-logo-right.jpg"
           alt="Montessori 50 years of excellence logo"
-          className="w-10 h-10 sm:w-12 sm:h-12 object-contain justify-self-end"
+          className="w-12 h-12 sm:w-14 sm:h-14 object-contain justify-self-end"
         />
       </div>
 
