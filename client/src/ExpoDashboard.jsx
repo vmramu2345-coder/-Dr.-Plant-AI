@@ -671,18 +671,17 @@ export default function ExpoDashboard() {
       </div>
 
       {/* Header Bar */}
-      {scanResult && (
-        <header className="bg-white/80 backdrop-blur-md border-b border-emerald-100/80 px-6 py-2 flex items-center justify-end shadow-sm">
-          {/* Action Controls */}
-          <button
-            onClick={handleResetScan}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 rounded-xl border border-slate-200 transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            {t.newScan}
-          </button>
-        </header>
-      )}
+      <header className="bg-white/80 backdrop-blur-md border-b border-emerald-100/80 px-6 py-1 flex items-center justify-end shadow-sm">
+        <button
+          type="button"
+          onClick={handleResetScan}
+          disabled={isScanning}
+          className="flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 rounded-xl border border-slate-200 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          {t.newScan}
+        </button>
+      </header>
 
       <section className="mx-3 mt-3 sm:mx-6" aria-labelledby="coverage-title">
         <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">

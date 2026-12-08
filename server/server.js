@@ -215,9 +215,9 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   }
 }`;
 
-    // Execute Gemini 2.5 Flash Multimodal request
+    // Execute Gemini 3.5 Flash Lite multimodal request
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: [
         { inlineData: { mimeType: mimeType, data: cleanBase64 } },
         promptText
