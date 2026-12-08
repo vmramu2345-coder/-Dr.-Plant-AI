@@ -694,10 +694,10 @@ export default function ExpoDashboard() {
                     </button>
                   ))}
                 </div>
-                <h4 className="mt-4 mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                <h4 className="mt-4 mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
                   {t.selectOption}
                 </h4>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap justify-center gap-2">
                   {options.map((option) => {
                     const label = typeof option === 'string' ? option : option.label;
                     const value = typeof option === 'string' ? option : option.value;
