@@ -162,9 +162,11 @@ app.post('/api/scan', async (req, res) => {
         category !== 'allInOne' && PLANT_CATEGORIES[category].includes(plantSelection)
       ))
       : plantCategory;
-    const selectedPlantContext = plantCategory && plantSelection
-      ? `The user selected ${PLANT_CATEGORY_LABELS[selectedPlantKind]} "${plantSelection}". Use this as a clue, but verify it against the image. If the image conflicts with the selection, describe the mismatch and do not assume the selected plant is present.`
-      : 'No plant category or selection was provided.';
+    const selectedPlantContext = plantCategory === 'allInOne' && plantSelection === 'all'
+      ? 'The user selected All-in-One without narrowing to a specific item. Identify any visible crop, tree, or plant and inspect all visible plant parts based on the image.'
+      : plantCategory && plantSelection
+        ? `The user selected ${PLANT_CATEGORY_LABELS[selectedPlantKind]} "${plantSelection}". Use this as a clue, but verify it against the image. If the image conflicts with the selection, describe the mismatch and do not assume the selected plant is present.`
+        : 'No plant category or selection was provided.';
     const triageContext = [
       ['Soil feel', normalizedTriage.soilFeel],
       ['Leaf age', normalizedTriage.leafAge],

@@ -727,7 +727,6 @@ export default function ExpoDashboard() {
                 <option value="trees">{t.trees}</option>
                 <option value="plants">{t.plants}</option>
                 <option value="plantParts">{t.plantParts}</option>
-                <option value="allInOne">{t.allInOne}</option>
               </select>
             </label>
             <label className="flex flex-col gap-1.5 text-left">
@@ -747,6 +746,24 @@ export default function ExpoDashboard() {
                 ))}
               </select>
             </label>
+          </div>
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => updatePlantSelection(
+                'allInOne',
+                CATEGORY_OPTIONS.allInOne.includes(selectedOption) ? selectedOption : 'all'
+              )}
+              aria-pressed={selectedCategory === 'allInOne'}
+              disabled={isScanning}
+              className={`rounded-xl border px-6 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                selectedCategory === 'allInOne'
+                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
+                  : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
+              }`}
+            >
+              {t.allInOne || 'All-in-One'}
+            </button>
           </div>
         </div>
       </section>
