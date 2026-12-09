@@ -670,9 +670,9 @@ export default function ExpoDashboard() {
         />
       </div>
 
-      <section className="w-full" aria-label="Plant coverage">
+      <section className="mx-3 sm:mx-6" aria-label="Plant coverage">
         <div className="w-full bg-[#7F8690]">
-          <h3 className="mb-2 pt-2 text-center text-xl font-extrabold text-white sm:text-2xl">
+          <h3 className="mb-2 text-center text-xl font-extrabold text-white sm:text-2xl">
             Dr.AI Plant
           </h3>
           <img
@@ -680,7 +680,7 @@ export default function ExpoDashboard() {
             alt="Universal plant scan for crops, plants, trees, and plant parts"
             className="mx-auto mb-2 w-full max-w-xl"
           />
-          <div className="mb-4 flex justify-center">
+          <div className="flex justify-center">
             <button
               type="button"
               onClick={() => updatePlantSelection('allInOne', 'all')}
