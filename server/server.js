@@ -189,7 +189,16 @@ Accuracy rules:
 ${selectedPlantContext}
 Use these grower-provided observations as supporting context only; visible image evidence remains primary:
 ${triageContext}
-Provide all output string values strictly in language code: "${language}".
+
+Care and treatment recommendation rules:
+1. Make each recommendation specific to the identified plant, visible symptoms, diagnosis confidence, and grower observations; avoid generic boilerplate. Keep each card concise and practical.
+2. Watering schedule: give a condition-based watering trigger and method, including how to check soil moisture and account for drainage, recent rain, or heat. Use the reported soil feel. Do not prescribe daily watering or an exact volume unless clearly appropriate for this plant and context; if soil is wet, advise against adding water until it drains and dries appropriately.
+3. Organic solution: suggest a low-risk, evidence-based method that matches the identified problem, such as sanitation, removing affected material, or an appropriate labeled organic product. State how to apply it only when reliable; do not invent recipes or recommend household mixtures as plant-safe. If the plant is healthy or the diagnosis is uncertain, say that treatment is not currently warranted and give a safe next step.
+4. Chemical spray: recommend a spray only when a treatable pest or disease is supported by the evidence and diagnosis confidence is at least 60. Name a suitable active ingredient or product class only when confident it targets the identified problem and is appropriate for the plant; never invent a brand, dose, dilution, or spray interval. Tell the grower to use only a locally registered product labeled for that plant and target, and follow its directions, protective equipment requirements, re-entry and pre-harvest intervals, pollinator precautions, and weather restrictions. If the plant is healthy, the diagnosis is uncertain, or no spray is justified, state in the selected language that a chemical spray is not recommended and give the reason.
+5. Prevention: provide two or three prioritized steps tailored to the likely problem, such as sanitation, airflow and spacing, careful watering, crop rotation where relevant, resistant varieties, or monitoring. Avoid steps that do not apply to the identified plant.
+6. For healthy plants, state that no treatment is needed and provide maintenance and prevention advice. For uncertain diagnoses, clearly label recommendations as general and avoid chemical treatment.
+
+Provide natural-language output in language code "${language}". Keep scientific binomials and pesticide active-ingredient names in their standard form; translate the explanatory text.
 
 Return ONLY a raw JSON object matching this structure EXACTLY:
 {
@@ -205,14 +214,14 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   "possibleAlternatives": ["Possible alternative diagnosis 1", "Possible alternative diagnosis 2"],
   "speechSummary": "2-sentence diagnostic summary for speech synthesis in ${language}",
   "careRequirements": {
-    "watering": "Watering guidelines in ${language}",
+    "watering": "Plant-specific, condition-based watering schedule and moisture check in ${language}",
     "temperature": "Temperature range",
     "sunlight": "Sunlight advice in ${language}"
   },
   "treatmentCards": {
-    "organicSolution": "Organic treatment in ${language}",
-    "chemicalSpray": "Chemical treatment in ${language}",
-    "prevention": "Preventative steps in ${language}"
+    "organicSolution": "Diagnosis-specific organic or low-risk treatment, or why none is warranted, in ${language}",
+    "chemicalSpray": "Evidence-based spray guidance with safety precautions, or why spray is not recommended, in ${language}",
+    "prevention": "Two or three diagnosis-specific prevention actions in ${language}"
   }
 }`;
 
