@@ -675,43 +675,11 @@ export default function ExpoDashboard() {
           <h3 className="mb-2 text-center text-xl font-extrabold text-white sm:text-2xl">
             Dr.AI Plant
           </h3>
-          <div className="flex gap-2 overflow-x-auto px-1 pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible sm:px-2">
-            <img
-              src="/assets/crops-educational-poster.png"
-              alt="Colorful educational poster showing common crops"
-              className="w-[80vw] max-w-[520px] shrink-0 lg:w-full lg:max-w-none"
-            />
-            <img
-              src="/assets/plants-educational-banner.png"
-              alt="Colorful educational banner showing flowering plants"
-              className="w-[80vw] max-w-[520px] shrink-0 lg:w-full lg:max-w-none"
-            />
-            <img
-              src="/assets/trees-educational-banner.png"
-              alt="Colorful educational banner showing trees"
-              className="w-[80vw] max-w-[520px] shrink-0 lg:w-full lg:max-w-none"
-            />
-          </div>
           <img
-            src="/assets/universal-plant-scan-caption.jpg"
-            alt="Universal Plant Scan: Upload or capture any plant image to identify it and get a diagnosis"
-            className="mx-auto mt-2 w-full max-w-[280px]"
+            src="/assets/universal-plant-scan-banner.png"
+            alt="Universal Plant Scan banner for crops, plants, and trees"
+            className="mx-auto mb-2 w-full max-w-4xl"
           />
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={() => updatePlantSelection('allInOne', 'all')}
-              aria-pressed={selectedCategory === 'allInOne'}
-              disabled={isScanning}
-              className={`rounded-xl border px-4 py-1.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                selectedCategory === 'allInOne'
-                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
-                  : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
-              }`}
-            >
-              {t.allInOne || 'All-in-One'}
-            </button>
-          </div>
           {selectedCategory !== 'allInOne' && (
             <>
               <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
@@ -764,7 +732,7 @@ export default function ExpoDashboard() {
 
       {/* Stats Metric Bar */}
       <div className="bg-white/60 backdrop-blur-md border-b border-emerald-100 px-6 py-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 text-center">
           <div className="flex items-center justify-center gap-2">
             <Activity className="w-4 h-4 text-emerald-600" />
             <span className="text-xs font-semibold text-slate-600">{t.scans}:</span>
@@ -785,6 +753,19 @@ export default function ExpoDashboard() {
             <span className="text-xs font-semibold text-slate-600">{t.accuracy}:</span>
             <span className="text-sm font-bold text-slate-900">{stats?.accuracyRate || 96}%</span>
           </div>
+          <button
+            type="button"
+            onClick={() => updatePlantSelection('allInOne', 'all')}
+            aria-pressed={selectedCategory === 'allInOne'}
+            disabled={isScanning}
+            className={`flex items-center justify-center rounded-xl border px-2 py-1 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+              selectedCategory === 'allInOne'
+                ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
+                : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
+            }`}
+          >
+            {t.allInOne || 'All-in-One'}
+          </button>
           <button
             type="button"
             onClick={handleResetScan}
