@@ -25,6 +25,29 @@ const API = axios.create({
   },
 });
 
+const getErrorMessage = (error) => {
+  const responseData = error?.response?.data;
+  const rawError = responseData?.error ?? responseData?.message ?? error?.message;
+
+  if (rawError && typeof rawError === 'object') {
+    const message = rawError.message ?? rawError.error?.message;
+    if (typeof message === 'string') return message;
+  }
+
+  if (typeof rawError === 'string') {
+    try {
+      const parsed = JSON.parse(rawError);
+      const message = parsed?.error?.message ?? parsed?.message;
+      if (typeof message === 'string') return message;
+    } catch {
+      return rawError;
+    }
+    return rawError;
+  }
+
+  return error?.message || 'Network Error';
+};
+
 export const scanPlantImage = async (payload) => {
   try {
     console.log('🚀 Sending scan request to:', `${API_BASE_URL}/scan`);
@@ -38,8 +61,7 @@ export const scanPlantImage = async (payload) => {
       status: error.response?.status
     });
     
-    const message = error.response?.data?.error || error.message || 'Network Error';
-    throw new Error(message);
+    throw new Error(getErrorMessage(error));
   }
 };
 

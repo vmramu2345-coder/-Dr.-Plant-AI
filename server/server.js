@@ -4,6 +4,7 @@ import cors from 'cors';
 import { GoogleGenAI } from '@google/genai';
 import connectDB from './config/db.js';
 import ScanLog from './models/ScanLog.js';
+import { generateWithModelFallback } from './gemini.js';
 
 dotenv.config();
 
@@ -215,15 +216,10 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   }
 }`;
 
-    // Execute Gemini 3.5 Flash Lite multimodal request
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash-lite',
-      contents: [
-        { inlineData: { mimeType: mimeType, data: cleanBase64 } },
-        promptText
-      ],
-      config: { responseMimeType: 'application/json' }
-    });
+    const response = await generateWithModelFallback(ai, [
+      { inlineData: { mimeType, data: cleanBase64 } },
+      promptText
+    ]);
 
     const analysisText = response.text;
     const cleanedJson = analysisText.replace(/```json/g, '').replace(/```/g, '').trim();
