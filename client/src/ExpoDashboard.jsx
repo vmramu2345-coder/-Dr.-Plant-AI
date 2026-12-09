@@ -675,7 +675,7 @@ export default function ExpoDashboard() {
           <img
             src="/assets/plant-detective-coverage.png"
             alt="Supported crops, plants, trees, and plant parts"
-            className="mx-auto mb-4 w-full max-w-5xl rounded-xl"
+            className="mx-auto mb-4 w-full max-w-3xl rounded-xl"
           />
           <div className="mb-4 flex justify-center">
             <button
