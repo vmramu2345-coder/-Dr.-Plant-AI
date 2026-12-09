@@ -626,6 +626,15 @@ export default function ExpoDashboard() {
           </div>
           <button
             type="button"
+            onClick={handleResetScan}
+            disabled={isScanning}
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+            {t.newScan}
+          </button>
+          <button
+            type="button"
             onClick={() => updatePlantSelection('allInOne', 'all')}
             aria-pressed={selectedCategory === 'allInOne'}
             disabled={isScanning}
@@ -636,15 +645,6 @@ export default function ExpoDashboard() {
             }`}
           >
             {t.allInOne || 'All-in-One'}
-          </button>
-          <button
-            type="button"
-            onClick={handleResetScan}
-            disabled={isScanning}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-            {t.newScan}
           </button>
           <div className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-2 py-1">
             <Globe className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -690,7 +690,7 @@ export default function ExpoDashboard() {
                 <h3 className="text-lg font-bold text-slate-900 mb-1">
                   {t.scanTitle}{scanType !== 'all' && t[scanType] ? ` ${t[scanType]}` : ''}
                 </h3>
-                <p className="text-xs text-slate-500 mb-6 max-w-xs">{t.scanSub}</p>
+                <p className="text-xs text-slate-500 mb-0 max-w-xs">{t.scanSub}</p>
 
                 <input
                   id="plant-image-input"
