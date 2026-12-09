@@ -672,9 +672,12 @@ export default function ExpoDashboard() {
 
       <section className="mx-3 mt-3 sm:mx-6" aria-label="Plant coverage">
         <div className="rounded-2xl border border-[#7F8690] bg-[#7F8690] p-4 shadow-sm">
+          <h3 className="mb-3 text-center text-xl font-extrabold text-white sm:text-2xl">
+            Dr.AI Plant
+          </h3>
           <img
             src="/assets/plant-garden-menu.png"
-            alt="Supported crops, plants, trees, and plant parts"
+            alt="Universal plant scan for crops, plants, trees, and plant parts"
             className="mx-auto mb-4 w-full max-w-3xl rounded-xl"
           />
           <div className="mb-4 flex justify-center">
