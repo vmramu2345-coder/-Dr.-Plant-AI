@@ -675,10 +675,27 @@ export default function ExpoDashboard() {
           <h3 className="mb-2 text-center text-xl font-extrabold text-white sm:text-2xl">
             Dr.AI Plant
           </h3>
+          <div className="grid grid-cols-1 gap-2 px-2 sm:grid-cols-3">
+            <img
+              src="/assets/crops-educational-poster.png"
+              alt="Colorful educational poster showing common crops"
+              className="w-full"
+            />
+            <img
+              src="/assets/plants-educational-banner.png"
+              alt="Colorful educational banner showing flowering plants"
+              className="w-full"
+            />
+            <img
+              src="/assets/trees-educational-banner.png"
+              alt="Colorful educational banner showing trees"
+              className="w-full"
+            />
+          </div>
           <img
-            src="/assets/plant-garden-menu.png"
-            alt="Universal plant scan for crops, plants, trees, and plant parts"
-            className="mx-auto mb-2 w-full max-w-xl"
+            src="/assets/universal-plant-scan-caption.jpg"
+            alt="Universal Plant Scan: Upload or capture any plant image to identify it and get a diagnosis"
+            className="mx-auto mt-2 w-full max-w-[360px]"
           />
           <div className="flex justify-center">
             <button
