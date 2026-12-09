@@ -675,7 +675,7 @@ export default function ExpoDashboard() {
           <h3 className="mb-2 text-center text-xl font-extrabold text-white sm:text-2xl">
             Dr.AI Plant
           </h3>
-          <div className="grid grid-cols-1 gap-2 px-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-1 px-1 sm:gap-2 sm:px-2">
             <img
               src="/assets/crops-educational-poster.png"
               alt="Colorful educational poster showing common crops"
