@@ -742,11 +742,6 @@ export default function ExpoDashboard() {
               </label>
             </>
           )}
-          {selectedCategory === 'allInOne' && (
-            <p className="mt-3 text-center text-sm font-medium text-white">
-              {t.allInOneReady || 'All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.'}
-            </p>
-          )}
         </div>
       </section>
 
