@@ -52,6 +52,9 @@ const scanLogSchema = new mongoose.Schema({
     sunlight: String,
   },
   treatmentCards: {
+    organicSolution: String,
+    chemicalSpray: String,
+    chemicalName: String,
     organic: String,
     chemical: String,
     prevention: String,

@@ -57,6 +57,7 @@ const UI_TEXT = {
     water: "Watering Schedule",
     organic: "Organic Solution",
     chemical: "Chemical Spray",
+    chemicalName: "Active ingredient",
     prevention: "Prevention",
     noData: "No scan data available",
     closeCam: "Close Camera"
@@ -108,6 +109,7 @@ const UI_TEXT = {
     water: "నీటి షెడ్యూల్",
     organic: "సేంద్రీయ పరిష్కారం",
     chemical: "రసాయన పిచికారీ",
+    chemicalName: "క్రియాశీల పదార్థం",
     prevention: "నివారణ చర్యలు",
     noData: "స్కాన్ డేటా అందుబాటులో లేదు",
     closeCam: "కెమెరా మూసివేయండి"
@@ -159,6 +161,7 @@ const UI_TEXT = {
     water: "पानी देने का समय",
     organic: "जैविक समाधान",
     chemical: "रासायनिक छिड़काव",
+    chemicalName: "सक्रिय घटक",
     prevention: "बचाव के उपाय",
     noData: "कोई स्कैन डेटा उपलब्ध नहीं है",
     closeCam: "कैमरा बंद करें"
@@ -210,6 +213,7 @@ const UI_TEXT = {
     water: "நீர்ப்பாசன அட்டவணை",
     organic: "இயற்கை தீர்வு",
     chemical: "ரசாயன தெளிப்பு",
+    chemicalName: "செயல்படும் மூலப்பொருள்",
     prevention: "தடுப்பு முறைகள்",
     noData: "தரவு எதுவும் இல்லை",
     closeCam: "கேமராவை மூடு"
@@ -261,6 +265,7 @@ const UI_TEXT = {
     water: "ನೀರಿನ ವೇಳಾಪಟ್ಟಿ",
     organic: "ಸಾವಯವ ಪರಿಹಾರ",
     chemical: "ರಾಸಾಯನಿಕ ಸಿಂಪಡಣೆ",
+    chemicalName: "ಸಕ್ರಿಯ ಘಟಕ",
     prevention: "ತಡೆಗಟ್ಟುವಿಕೆ",
     noData: "ಯಾವುದೇ ಮಾಹಿತಿ ಇಲ್ಲ",
     closeCam: "ಕ್ಯಾಮೆರಾ ಮುಚ್ಚಿ"
@@ -312,120 +317,10 @@ const UI_TEXT = {
     water: "നനയ്ക്കുന്ന സമയം",
     organic: "ജൈവ പരിഹാരം",
     chemical: "രാസ തളിപ്പ്",
+    chemicalName: "സജീവ ഘടകം",
     prevention: "പ്രതിരോധ നടപടികൾ",
     noData: "വിവരങ്ങൾ ലഭ്യമല്ല",
     closeCam: "ക്യാമറ അടയ്ക്കുക"
-  }
-};
-
-const SPRAY_TEXT = {
-  en: {
-    title: "Safe Spray & Mixing Calculator",
-    pesticide: "Pesticide",
-    sprayerSize: "Sprayer size",
-    productDose: "Product-label dose per 1 L",
-    doseUnit: "Dose unit",
-    ml: "mL",
-    g: "g",
-    size500: "500 mL bottle",
-    size1000: "1 Liter",
-    size5000: "5 Liters",
-    organicNote: "Neem oil example only: 5 mL/L. Check your product label; rates vary by formulation.",
-    chemicalNote: "Enter the rate from the chemical product label. There is no universal chemical dose.",
-    mixAmount: "Add",
-    product: "of product",
-    waterToFill: "Then add water to fill the sprayer.",
-    bestTime: "Best time to spray: early morning or evening to help avoid leaf burn."
-  },
-  te: {
-    title: "సురక్షిత స్ప్రే మరియు మిశ్రమ గణన",
-    pesticide: "పురుగుమందు",
-    sprayerSize: "స్ప్రేయర్ పరిమాణం",
-    productDose: "1 లీటరుకు ఉత్పత్తి లేబుల్ మోతాదు",
-    doseUnit: "మోతాదు యూనిట్",
-    ml: "మి.లీ.",
-    g: "గ్రా.",
-    size500: "500 మి.లీ. బాటిల్",
-    size1000: "1 లీటరు",
-    size5000: "5 లీటర్లు",
-    organicNote: "వేప నూనె ఉదాహరణ మాత్రమే: 1 లీటరుకు 5 మి.లీ. ఉత్పత్తి లేబుల్‌ను తనిఖీ చేయండి; మోతాదు మారవచ్చు.",
-    chemicalNote: "రసాయన ఉత్పత్తి లేబుల్‌లోని మోతాదును నమోదు చేయండి. ఒకే సాధారణ మోతాదు ఉండదు.",
-    mixAmount: "కలపండి",
-    product: "ఉత్పత్తి",
-    waterToFill: "తర్వాత స్ప్రేయర్ నిండే వరకు నీరు కలపండి.",
-    bestTime: "స్ప్రే చేయడానికి ఉత్తమ సమయం: ఆకులు కాలకుండా ఉండేందుకు ఉదయం లేదా సాయంత్రం."
-  },
-  hi: {
-    title: "सुरक्षित स्प्रे और मिश्रण कैलकुलेटर",
-    pesticide: "कीटनाशक",
-    sprayerSize: "स्प्रेयर का आकार",
-    productDose: "1 लीटर के लिए उत्पाद-लेबल की मात्रा",
-    doseUnit: "मात्रा की इकाई",
-    ml: "मि.ली.",
-    g: "ग्राम",
-    size500: "500 मि.ली. बोतल",
-    size1000: "1 लीटर",
-    size5000: "5 लीटर",
-    organicNote: "केवल नीम तेल का उदाहरण: 5 मि.ली./लीटर। उत्पाद का लेबल देखें; मात्रा उत्पाद के अनुसार बदलती है।",
-    chemicalNote: "रासायनिक उत्पाद के लेबल की मात्रा दर्ज करें। रसायनों की कोई एक सामान्य मात्रा नहीं होती।",
-    mixAmount: "मिलाएं",
-    product: "उत्पाद",
-    waterToFill: "फिर स्प्रेयर भरने तक पानी डालें।",
-    bestTime: "छिड़काव का अच्छा समय: पत्तियां झुलसने से बचाने के लिए सुबह जल्दी या शाम।"
-  },
-  ta: {
-    title: "பாதுகாப்பான தெளிப்பு மற்றும் கலவை கணிப்பான்",
-    pesticide: "பூச்சிக்கொல்லி",
-    sprayerSize: "தெளிப்பான் அளவு",
-    productDose: "1 லிட்டருக்கான தயாரிப்பு லேபிள் அளவு",
-    doseUnit: "அளவு அலகு",
-    ml: "மி.லி.",
-    g: "கிராம்",
-    size500: "500 மி.லி. பாட்டில்",
-    size1000: "1 லிட்டர்",
-    size5000: "5 லிட்டர்",
-    organicNote: "வேப்ப எண்ணெய் உதாரணம் மட்டும்: 1 லிட்டருக்கு 5 மி.லி. தயாரிப்பு லேபிளைச் சரிபார்க்கவும்; அளவு மாறலாம்.",
-    chemicalNote: "ரசாயன தயாரிப்பு லேபிளில் உள்ள அளவை உள்ளிடவும். பொதுவான ஒரே அளவு கிடையாது.",
-    mixAmount: "சேர்க்கவும்",
-    product: "தயாரிப்பு",
-    waterToFill: "பின்னர் தெளிப்பான் நிரம்பும் வரை தண்ணீர் சேர்க்கவும்.",
-    bestTime: "தெளிக்கச் சிறந்த நேரம்: இலை கருகுவதைத் தவிர்க்க அதிகாலை அல்லது மாலை."
-  },
-  kn: {
-    title: "ಸುರಕ್ಷಿತ ಸಿಂಪಡಣೆ ಮತ್ತು ಮಿಶ್ರಣ ಗಣಕ",
-    pesticide: "ಕೀಟನಾಶಕ",
-    sprayerSize: "ಸಿಂಪಡಣೆಯ ಗಾತ್ರ",
-    productDose: "1 ಲೀಟರ್‌ಗೆ ಉತ್ಪನ್ನದ ಲೇಬಲ್ ಪ್ರಮಾಣ",
-    doseUnit: "ಪ್ರಮಾಣದ ಏಕಮಾನ",
-    ml: "ಮಿಲಿ",
-    g: "ಗ್ರಾಂ",
-    size500: "500 ಮಿಲಿ ಬಾಟಲಿ",
-    size1000: "1 ಲೀಟರ್",
-    size5000: "5 ಲೀಟರ್",
-    organicNote: "ಬೇವಿನ ಎಣ್ಣೆಯ ಉದಾಹರಣೆ ಮಾತ್ರ: 1 ಲೀಟರ್‌ಗೆ 5 ಮಿಲಿ. ಉತ್ಪನ್ನದ ಲೇಬಲ್ ಪರಿಶೀಲಿಸಿ; ಪ್ರಮಾಣ ಬದಲಾಗಬಹುದು.",
-    chemicalNote: "ರಾಸಾಯನಿಕ ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನ ಪ್ರಮಾಣ ನಮೂದಿಸಿ. ಎಲ್ಲಕ್ಕೂ ಒಂದೇ ಸಾಮಾನ್ಯ ಪ್ರಮಾಣವಿಲ್ಲ.",
-    mixAmount: "ಸೇರಿಸಿ",
-    product: "ಉತ್ಪನ್ನ",
-    waterToFill: "ನಂತರ ಸಿಂಪಡಣೆ ತುಂಬುವವರೆಗೆ ನೀರು ಸೇರಿಸಿ.",
-    bestTime: "ಸಿಂಪಡಣೆಗೆ ಉತ್ತಮ ಸಮಯ: ಎಲೆ ಸುಡುವುದನ್ನು ತಪ್ಪಿಸಲು ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ."
-  },
-  ml: {
-    title: "സുരക്ഷിത സ്പ്രേയും മിശ്രണ കാൽക്കുലേറ്ററും",
-    pesticide: "കീടനാശിനി",
-    sprayerSize: "സ്പ്രേയർ വലുപ്പം",
-    productDose: "1 ലിറ്ററിനുള്ള ഉൽപ്പന്ന ലേബൽ അളവ്",
-    doseUnit: "അളവിന്റെ യൂണിറ്റ്",
-    ml: "മില്ലി",
-    g: "ഗ്രാം",
-    size500: "500 മില്ലി കുപ്പി",
-    size1000: "1 ലിറ്റർ",
-    size5000: "5 ലിറ്റർ",
-    organicNote: "വേപ്പെണ്ണയുടെ ഉദാഹരണം മാത്രം: 1 ലിറ്ററിന് 5 മില്ലി. ഉൽപ്പന്ന ലേബൽ പരിശോധിക്കുക; അളവ് വ്യത്യാസപ്പെടാം.",
-    chemicalNote: "രാസ ഉൽപ്പന്ന ലേബലിലെ അളവ് നൽകുക. എല്ലാത്തിനും ഒരേ പൊതുവായ അളവില്ല.",
-    mixAmount: "ചേർക്കുക",
-    product: "ഉൽപ്പന്നം",
-    waterToFill: "ശേഷം സ്പ്രേയർ നിറയുന്നതുവരെ വെള്ളം ചേർക്കുക.",
-    bestTime: "സ്പ്രേ ചെയ്യാൻ നല്ല സമയം: ഇല പൊള്ളുന്നത് ഒഴിവാക്കാൻ അതിരാവിലെയോ വൈകുന്നേരമോ."
   }
 };
 
@@ -481,34 +376,10 @@ export default function ExpoDashboard() {
   const [scanResult, setScanResult] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
-  const [sprayType, setSprayType] = useState('organic');
-  const [sprayerSizeMl, setSprayerSizeMl] = useState(1000);
-  const [doseRates, setDoseRates] = useState({ organic: '5', chemical: '' });
-  const [doseUnit, setDoseUnit] = useState('ml');
 
   const [stats, setStats] = useState({ totalScans: 0, healthyCount: 0, diseasedCount: 0, accuracyRate: 96 });
 
   const t = UI_TEXT[language] || UI_TEXT.en;
-  const sprayText = SPRAY_TEXT[language] || SPRAY_TEXT.en;
-  const availableSprays = [
-    { type: 'organic', label: t.organic, recommendation: scanResult?.treatmentCards?.organicSolution },
-    { type: 'chemical', label: sprayText.pesticide, recommendation: scanResult?.treatmentCards?.chemicalSpray }
-  ].filter((spray) => typeof spray.recommendation === 'string' && spray.recommendation.trim());
-  const activeSprayType = availableSprays.some((spray) => spray.type === sprayType)
-    ? sprayType
-    : availableSprays[0]?.type;
-  const selectedDoseRate = activeSprayType ? doseRates[activeSprayType] : '';
-  const calculatedDose = selectedDoseRate
-    && Number.isFinite(Number(selectedDoseRate))
-    && Number(selectedDoseRate) > 0
-    && Number(selectedDoseRate) <= 1000
-    ? Number((Number(selectedDoseRate) * sprayerSizeMl / 1000).toFixed(2))
-    : null;
-  const sprayerSizeLabel = {
-    500: sprayText.size500,
-    1000: sprayText.size1000,
-    5000: sprayText.size5000
-  }[sprayerSizeMl];
 
   useEffect(() => {
     let isMounted = true;
@@ -932,7 +803,7 @@ export default function ExpoDashboard() {
               {[
                 { label: t.water, icon: Droplet, val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering, illustrationBg: "bg-gradient-to-br from-blue-50 to-cyan-100", illustrationColor: "text-blue-500" },
                 { label: t.organic, icon: Leaf, val: scanResult?.treatmentCards?.organicSolution, illustrationBg: "bg-gradient-to-br from-emerald-50 to-lime-100", illustrationColor: "text-emerald-600" },
-                { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, illustrationBg: "bg-gradient-to-br from-amber-50 to-orange-100", illustrationColor: "text-amber-600" },
+                { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName, illustrationBg: "bg-gradient-to-br from-amber-50 to-orange-100", illustrationColor: "text-amber-600" },
                 { label: t.prevention, icon: Sparkles, val: scanResult?.treatmentCards?.prevention, illustrationBg: "bg-gradient-to-br from-purple-50 to-teal-100", illustrationColor: "text-purple-600" }
               ].map((c, i) => (
                 <div key={i} className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
@@ -940,6 +811,12 @@ export default function ExpoDashboard() {
                     <c.icon className={`h-12 w-12 ${c.illustrationColor}`} strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
+                  {c.chemicalName && (
+                    <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
+                      <span className="mr-1 text-[10px] font-semibold uppercase tracking-wide text-amber-700">{t.chemicalName}:</span>
+                      {c.chemicalName}
+                    </p>
+                  )}
                   <p className="text-xs text-slate-500 leading-relaxed">
                     {c.val || t.noData}
                   </p>
@@ -947,92 +824,6 @@ export default function ExpoDashboard() {
               ))}
             </div>
           </div>
-
-          {availableSprays.length > 0 && (
-            <section className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
-              <h3 className="mb-3 text-sm font-bold text-slate-900">{sprayText.title}</h3>
-              <div className="mb-4 flex flex-wrap gap-2">
-                {availableSprays.map((spray) => (
-                  <button
-                    key={spray.type}
-                    type="button"
-                    onClick={() => setSprayType(spray.type)}
-                    aria-pressed={activeSprayType === spray.type}
-                    className={`rounded-lg px-3 py-2 text-xs font-bold transition ${
-                      activeSprayType === spray.type
-                        ? 'bg-emerald-700 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    {spray.label}
-                  </button>
-                ))}
-              </div>
-
-              <p className="mb-4 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
-                {availableSprays.find((spray) => spray.type === activeSprayType)?.recommendation}
-              </p>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <label className="flex flex-col gap-1 text-left">
-                  <span className="text-xs font-semibold text-slate-600">{sprayText.sprayerSize}</span>
-                  <select
-                    value={sprayerSizeMl}
-                    onChange={(event) => setSprayerSizeMl(Number(event.target.value))}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-                  >
-                    <option value={500}>{sprayText.size500}</option>
-                    <option value={1000}>{sprayText.size1000}</option>
-                    <option value={5000}>{sprayText.size5000}</option>
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-1 text-left">
-                  <span className="text-xs font-semibold text-slate-600">{sprayText.doseUnit}</span>
-                  <input
-                    type="number"
-                    min="0.01"
-                    max="1000"
-                    step="0.01"
-                    value={selectedDoseRate}
-                    onChange={(event) => setDoseRates((current) => ({
-                      ...current,
-                      [activeSprayType]: event.target.value
-                    }))}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1 text-left">
-                  <span className="text-xs font-semibold text-slate-600">{sprayText.productDose}</span>
-                  <select
-                    value={doseUnit}
-                    onChange={(event) => setDoseUnit(event.target.value)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100"
-                  >
-                    <option value="ml">{sprayText.ml}</option>
-                    <option value="g">{sprayText.g}</option>
-                  </select>
-                </label>
-              </div>
-
-              <p className="mt-3 text-xs leading-relaxed text-amber-800">
-                {activeSprayType === 'organic' ? sprayText.organicNote : sprayText.chemicalNote}
-              </p>
-
-              {calculatedDose !== null && (
-                <div className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-950">
-                  <p className="font-bold">
-                    {sprayText.mixAmount} {calculatedDose} {doseUnit === 'ml' ? sprayText.ml : sprayText.g} {sprayText.product}
-                    {' '}({sprayerSizeLabel})
-                  </p>
-                  <p className="mt-1 text-xs">{sprayText.waterToFill}</p>
-                </div>
-              )}
-
-              <p className="mt-3 text-xs font-semibold text-emerald-800">{sprayText.bestTime}</p>
-            </section>
-          )}
 
         </div>
 
