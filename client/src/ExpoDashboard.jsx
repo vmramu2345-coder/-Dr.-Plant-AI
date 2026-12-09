@@ -686,7 +686,7 @@ export default function ExpoDashboard() {
               onClick={() => updatePlantSelection('allInOne', 'all')}
               aria-pressed={selectedCategory === 'allInOne'}
               disabled={isScanning}
-              className={`rounded-xl border px-6 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`rounded-xl border px-4 py-1.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                 selectedCategory === 'allInOne'
                   ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
                   : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
