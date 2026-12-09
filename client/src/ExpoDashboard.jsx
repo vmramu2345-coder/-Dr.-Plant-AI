@@ -671,7 +671,7 @@ export default function ExpoDashboard() {
       </div>
 
       <section className="mx-3 mt-3 sm:mx-6" aria-label="Plant coverage">
-        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-sky-50 via-emerald-50 to-lime-100 p-4 shadow-sm">
+        <div className="rounded-2xl border border-[#4D545E] bg-[#4D545E] p-4 shadow-sm">
           <img
             src="/assets/plant-garden-menu.png"
             alt="Supported crops, plants, trees, and plant parts"
@@ -694,7 +694,7 @@ export default function ExpoDashboard() {
           </div>
           {selectedCategory !== 'allInOne' && (
             <>
-              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
+              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
                 {t.selectCategory}
               </h4>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -721,7 +721,7 @@ export default function ExpoDashboard() {
                 ))}
               </div>
               <label className="mt-4 flex flex-col gap-1.5 text-left">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wide text-slate-100">
                   {t.selectOption}
                 </span>
               <select
@@ -740,7 +740,7 @@ export default function ExpoDashboard() {
             </>
           )}
           {selectedCategory === 'allInOne' && (
-            <p className="mt-3 text-center text-sm font-medium text-emerald-800">
+            <p className="mt-3 text-center text-sm font-medium text-white">
               {t.allInOneReady || 'All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.'}
             </p>
           )}
