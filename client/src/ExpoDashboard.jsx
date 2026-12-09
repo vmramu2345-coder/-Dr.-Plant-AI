@@ -673,7 +673,7 @@ export default function ExpoDashboard() {
       <section className="mx-3 mt-3 sm:mx-6" aria-label="Plant coverage">
         <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
           <img
-            src="/assets/plant-detective-coverage.png"
+            src="/assets/plant-garden-menu.png"
             alt="Supported crops, plants, trees, and plant parts"
             className="mx-auto mb-4 w-full max-w-3xl rounded-xl"
           />
