@@ -670,11 +670,13 @@ export default function ExpoDashboard() {
         />
       </div>
 
-      <section className="mx-3 mt-3 sm:mx-6" aria-labelledby="coverage-title">
+      <section className="mx-3 mt-3 sm:mx-6" aria-label="Plant coverage">
         <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
-          <h3 id="coverage-title" className="mb-3 text-sm font-extrabold text-emerald-900">
-            {t.coverageTitle}
-          </h3>
+          <img
+            src="/assets/plant-detective-coverage.png"
+            alt="Supported crops, plants, trees, and plant parts"
+            className="mx-auto mb-4 w-full max-w-5xl rounded-xl"
+          />
           <div className="mb-4 flex justify-center">
             <button
               type="button"
