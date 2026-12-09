@@ -930,18 +930,16 @@ export default function ExpoDashboard() {
             <h3 className="text-sm font-bold text-slate-800">{t.treatmentTitle}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { label: t.water, icon: Droplet, val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering, color: "text-blue-500 bg-blue-50" },
-                { label: t.organic, icon: Leaf, val: scanResult?.treatmentCards?.organicSolution, color: "text-emerald-500 bg-emerald-50" },
-                { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, color: "text-amber-500 bg-amber-50" },
-                { label: t.prevention, icon: Sparkles, val: scanResult?.treatmentCards?.prevention, color: "text-purple-500 bg-purple-50" }
+                { label: t.water, icon: Droplet, val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering, illustrationBg: "bg-gradient-to-br from-blue-50 to-cyan-100", illustrationColor: "text-blue-500" },
+                { label: t.organic, icon: Leaf, val: scanResult?.treatmentCards?.organicSolution, illustrationBg: "bg-gradient-to-br from-emerald-50 to-lime-100", illustrationColor: "text-emerald-600" },
+                { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, illustrationBg: "bg-gradient-to-br from-amber-50 to-orange-100", illustrationColor: "text-amber-600" },
+                { label: t.prevention, icon: Sparkles, val: scanResult?.treatmentCards?.prevention, illustrationBg: "bg-gradient-to-br from-purple-50 to-teal-100", illustrationColor: "text-purple-600" }
               ].map((c, i) => (
                 <div key={i} className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className={`p-2 rounded-xl ${c.color}`}>
-                      <c.icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs font-bold text-slate-700">{c.label}</span>
+                  <div className={`mb-3 flex h-24 items-center justify-center rounded-xl ${c.illustrationBg}`}>
+                    <c.icon className={`h-12 w-12 ${c.illustrationColor}`} strokeWidth={1.5} aria-hidden="true" />
                   </div>
+                  <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
                   <p className="text-xs text-slate-500 leading-relaxed">
                     {c.val || t.noData}
                   </p>
