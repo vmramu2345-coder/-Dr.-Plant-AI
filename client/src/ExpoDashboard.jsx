@@ -633,19 +633,6 @@ export default function ExpoDashboard() {
             <RotateCcw className="h-3.5 w-3.5 shrink-0" />
             {t.newScan}
           </button>
-          <button
-            type="button"
-            onClick={() => updatePlantSelection('allInOne', 'all')}
-            aria-pressed={selectedCategory === 'allInOne'}
-            disabled={isScanning}
-            className={`flex items-center justify-center rounded-xl border px-2 py-1 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-              selectedCategory === 'allInOne'
-                ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
-                : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-500 hover:bg-emerald-100'
-            }`}
-          >
-            {t.allInOne || 'All-in-One'}
-          </button>
           <div className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-2 py-1">
             <Globe className="h-4 w-4 shrink-0 text-emerald-600" />
             <select
