@@ -33,12 +33,12 @@ const scanLogSchema = new mongoose.Schema({
   },
   scanType: {
     type: String,
-    enum: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
+    enum: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit', 'seed'],
     default: 'leaf',
   },
   plantCategory: {
     type: String,
-    enum: ['crops', 'trees', 'plants', 'plantParts', 'allInOne'],
+    enum: ['crops', 'trees', 'plants', 'seeds', 'plantParts', 'allInOne'],
   },
   plantSelection: String,
   triage: {

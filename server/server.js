@@ -28,10 +28,10 @@ app.use(cors({
 app.options('*', cors());
 
 // Initialize Gemini API client
-const ai = new GoogleGenAI({ 
-  apiKey: process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY 
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY
 });
-const SCAN_TYPES = ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'];
+const SCAN_TYPES = ['all', 'leaf', 'stem', 'root', 'flower', 'fruit', 'seed'];
 const PLANT_CATEGORIES = {
   crops: [
     'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
@@ -41,6 +41,10 @@ const PLANT_CATEGORIES = {
   ],
   trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
   plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
+  seeds: [
+    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
+    'Soybean', 'Groundnut', 'Chickpea', 'Lentil', 'Sunflower', 'Vegetable', 'Flower'
+  ],
   plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
   allInOne: [
     'all',
@@ -50,6 +54,7 @@ const PLANT_CATEGORIES = {
     'Mustard', 'Sunflower',
     'Mango', 'Neem', 'Coconut', 'Banana', 'Guava',
     'Indoor', 'Garden', 'Medicinal', 'Ornamental',
+    'seed',
     'leaf', 'stem', 'root', 'flower', 'fruit'
   ]
 };
@@ -57,8 +62,9 @@ const PLANT_CATEGORY_LABELS = {
   crops: 'crop',
   trees: 'tree',
   plants: 'plant type',
+  seeds: 'seed',
   plantParts: 'plant part',
-  allInOne: 'plant, crop, tree, or plant part'
+  allInOne: 'plant, crop, tree, seed, or plant part'
 };
 const TRIAGE_CHOICES = {
   soilFeel: ['dry', 'moist', 'wet'],
@@ -81,10 +87,10 @@ const getUpdatedStats = async () => {
       { $group: { _id: null, averageConfidence: { $avg: '$diagnosisConfidence' } } }
     ]);
     const averageConfidence = confidenceStats[0]?.averageConfidence;
-    return { 
-      totalScans, 
-      healthyCount, 
-      diseasedCount, 
+    return {
+      totalScans,
+      healthyCount,
+      diseasedCount,
       accuracyRate: Number.isFinite(averageConfidence) ? Math.round(averageConfidence) : null
     };
   } catch (err) {
@@ -120,7 +126,7 @@ app.post('/api/scan', async (req, res) => {
     }
 
     if (!SCAN_TYPES.includes(scanType)) {
-      return res.status(400).json({ success: false, error: 'Invalid scan type. Choose all, leaf, stem, root, flower, or fruit.' });
+      return res.status(400).json({ success: false, error: 'Invalid scan type. Choose all, leaf, stem, root, flower, fruit, or seed.' });
     }
 
     if (plantCategory !== undefined || plantSelection !== undefined) {
@@ -156,7 +162,8 @@ app.post('/api/scan', async (req, res) => {
       stem: 'Focus on the stem or trunk, including bark or surface lesions, cankers, cracks, discoloration, rot, swelling, and wilting. Do not diagnose from leaf symptoms unless they are visible.',
       root: 'Focus on visible roots, including rot, discoloration, lesions, knots, dryness, and root structure. Do not diagnose from leaves or stems unless they are visible.',
       flower: 'Focus on visible flowers, including petals, buds, blossoms, discoloration, spots, wilting, rot, pests, and abnormal growth.',
-      fruit: 'Focus on visible fruits, including spots, lesions, rot, cracking, discoloration, pests, deformation, and premature drop.'
+      fruit: 'Focus on visible fruits, including spots, lesions, rot, cracking, discoloration, pests, deformation, and premature drop.',
+      seed: 'Focus on visible seeds, including shape, size, color, coat damage, mold, rot, cracks, insect damage, germination stage, and viability indicators.'
     };
     const selectedPlantKind = plantCategory === 'allInOne'
       ? Object.keys(PLANT_CATEGORIES).find((category) => (
@@ -164,7 +171,9 @@ app.post('/api/scan', async (req, res) => {
       ))
       : plantCategory;
     const selectedPlantContext = plantCategory === 'allInOne' && plantSelection === 'all'
-      ? 'The user selected All-in-One without narrowing to a specific item. Identify any visible crop, tree, or plant and inspect all visible plant parts based on the image.'
+      ? 'The user selected All-in-One without narrowing to a specific item. Identify any visible crop, tree, seed, or plant and inspect all visible plant material based on the image.'
+      : plantCategory === 'allInOne' && plantSelection === 'seed'
+        ? 'The user selected seed analysis. Inspect visible seeds, seed coats, damage, mold, insect activity, cracks, and germination indicators.'
       : plantCategory && plantSelection
         ? `The user selected ${PLANT_CATEGORY_LABELS[selectedPlantKind]} "${plantSelection}". Use this as a clue, but verify it against the image. If the image conflicts with the selection, describe the mismatch and do not assume the selected plant is present.`
         : 'No plant category or selection was provided.';
@@ -298,9 +307,17 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
     console.error(error.stack || error);
     console.error('-----------------------------\n');
 
-    res.status(500).json({
+    const status = Number(error?.status ?? error?.statusCode ?? error?.error?.code);
+    const isTemporaryProviderError = status === 429
+      || status === 503
+      || error?.error?.status === 'UNAVAILABLE'
+      || /high demand|overload|temporar(il)?y unavailable/i.test(error?.message || '');
+
+    res.status(isTemporaryProviderError ? 503 : 500).json({
       success: false,
-      error: error.message || 'AI Processing Failed'
+      error: isTemporaryProviderError
+        ? 'The AI model is temporarily busy or overloaded. Please wait a moment and try again.'
+        : (error.message || 'AI Processing Failed')
     });
   }
 });

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { 
-  Bot, Globe, RotateCcw, Volume2, Upload, ScanLine, Activity, 
-  CheckCircle, AlertTriangle, Target, Droplet, Leaf, ShieldAlert, 
+import {
+  Bot, Globe, RotateCcw, Volume2, Upload, ScanLine, Activity,
+  CheckCircle, AlertTriangle, Target, Droplet, Leaf, ShieldAlert,
   Sparkles, Download, Camera
 } from 'lucide-react';
 import { fetchExpoStats, scanPlantImage } from './services/api';
@@ -22,6 +22,7 @@ const UI_TEXT = {
     root: "Root",
     flower: "Flower",
     fruit: "Fruit",
+    seed: "Seed",
     all: "All visible parts",
     allInOne: "All-in-One",
     allInOneReady: "All-in-One is ready. Upload or capture any plant image to get a diagnosis and care plan.",
@@ -33,6 +34,8 @@ const UI_TEXT = {
     treesExamples: "Mango, neem, coconut, banana, guava, etc.",
     plants: "Plants",
     plantsExamples: "Indoor, garden, medicinal and ornamental plants.",
+    seeds: "Seeds",
+    seedsExamples: "Rice, wheat, cotton, chilli, tomato, maize and vegetable seeds.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
     selectOption: "Select an option",
@@ -333,6 +336,10 @@ const CATEGORY_OPTIONS = {
   ],
   trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
   plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
+  seeds: [
+    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
+    'Soybean', 'Groundnut', 'Chickpea', 'Lentil', 'Sunflower', 'Vegetable', 'Flower'
+  ],
   plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
   allInOne: [
     'all',
@@ -342,6 +349,7 @@ const CATEGORY_OPTIONS = {
     'Mustard', 'Sunflower',
     'Mango', 'Neem', 'Coconut', 'Banana', 'Guava',
     'Indoor', 'Garden', 'Medicinal', 'Ornamental',
+    'seed',
     'leaf', 'stem', 'root', 'flower', 'fruit'
   ]
 };
@@ -354,9 +362,9 @@ const playVoiceSummary = (speechSummary, languageCode = 'en') => {
   if (!speechSummary || !languageCode) return;
 
   const utterance = new SpeechSynthesisUtterance(speechSummary);
-  const langMap = { 
-    'en': 'en-US', 
-    'te': 'te-IN', 
+  const langMap = {
+    'en': 'en-US',
+    'te': 'te-IN',
     'hi': 'hi-IN',
     'ta': 'ta-IN',
     'kn': 'kn-IN',
@@ -420,10 +428,17 @@ export default function ExpoDashboard() {
   }, []);
 
   const updatePlantSelection = (category, option) => {
-    const nextScanType = category === 'plantParts'
-      || (category === 'allInOne' && CATEGORY_OPTIONS.plantParts.includes(option))
-      ? option
-      : 'all';
+    const nextScanType = (
+      category === 'seeds'
+      || (category === 'allInOne' && option === 'seed')
+    )
+      ? 'seed'
+      : (
+        category === 'plantParts'
+        || (category === 'allInOne' && CATEGORY_OPTIONS.plantParts.includes(option))
+      )
+        ? option
+        : 'all';
     setSelectedCategory(category);
     setSelectedOption(option);
     setScanType(nextScanType);
@@ -479,7 +494,7 @@ export default function ExpoDashboard() {
               canvas.height = height;
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, width, height);
-              
+
               // Compress to JPEG with 70% quality
               resolve(canvas.toDataURL('image/jpeg', 0.7));
             };
@@ -556,11 +571,12 @@ export default function ExpoDashboard() {
               <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
                 {t.selectCategory}
               </h4>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {[
                   { key: 'crops', icon: '🌾', label: t.crops },
                   { key: 'trees', icon: '🌳', label: t.trees },
                   { key: 'plants', icon: '🌱', label: t.plants },
+                  { key: 'seeds', icon: '🫘', label: t.seeds || 'Seeds' },
                   { key: 'plantParts', icon: '🍃', label: t.plantParts }
                 ].map((category) => (
                   <button
@@ -655,11 +671,11 @@ export default function ExpoDashboard() {
 
       {/* Main Container */}
       <main className="flex-1 p-6 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6" id="pdf-report-area">
-        
+
         {/* Scanner Controls */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col items-center justify-center text-center">
-            
+
             {/* Embedded Live Scanner Component */}
             {isCameraOpen ? (
               <PlantScanner
@@ -733,7 +749,7 @@ export default function ExpoDashboard() {
 
         {/* Right Section - Diagnostic Output */}
         <div className="lg:col-span-7 flex flex-col gap-6">
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-1 bg-white/90 backdrop-blur-sm p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col items-center justify-center text-center">
               <div className="text-3xl font-black text-emerald-600">
@@ -751,7 +767,7 @@ export default function ExpoDashboard() {
                   {scanResult?.plantName || t.noTargetScanned}
                 </h2>
               </div>
-              
+
               <div className="mt-4 flex items-center justify-between gap-2">
                 <button
                   onClick={() => scanResult ? window.print() : alert(t.noData)}
@@ -775,11 +791,11 @@ export default function ExpoDashboard() {
 
           {/* Diagnosis Result Render */}
           {scanResult && (
-            <DiagnosisResult 
+            <DiagnosisResult
               diagnosisData={{
                 diseaseName: scanResult.diseaseName || scanResult.plantName,
                 description: scanResult.description || scanResult.speechSummary
-              }} 
+              }}
             />
           )}
 
