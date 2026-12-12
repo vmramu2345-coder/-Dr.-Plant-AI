@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { fetchExpoStats, scanPlantImage } from './services/api';
 import PlantScanner from './components/PlantScanner';
-import DiagnosisResult from './components/DiagnosisResult';
+import DiagnosisResult, { KeyPointText } from './components/DiagnosisResult';
 
 // Complete Multilingual UI Translation Dictionary
 const UI_TEXT = {
@@ -857,7 +857,7 @@ export default function ExpoDashboard() {
           {scanResult && (
             <DiagnosisResult
               diagnosisData={{
-                diseaseName: scanResult.diseaseName || scanResult.plantName,
+                diseaseName: scanResult.diagnosisName || scanResult.healthStatus || scanResult.plantName,
                 description: scanResult.description || scanResult.speechSummary
               }}
             />
@@ -867,9 +867,7 @@ export default function ExpoDashboard() {
             <section className="grid grid-cols-1 gap-4" aria-label="Seed information">
               <article className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
                 <h3 className="mb-2 text-sm font-bold text-emerald-800">{t.seedBenefitsTitle}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">
-                  {scanResult.seedBenefits || t.noData}
-                </p>
+                <KeyPointText text={scanResult.seedBenefits || t.noData} className="text-sm leading-relaxed text-slate-600" />
               </article>
             </section>
           )}
@@ -896,9 +894,7 @@ export default function ExpoDashboard() {
                       {c.chemicalName}
                     </p>
                   )}
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    {c.val || t.noData}
-                  </p>
+                  <KeyPointText text={c.val || t.noData} className="text-xs text-slate-500 leading-relaxed" />
                   {c.productImage && (
                     <img
                       src={c.productImage}
@@ -911,9 +907,7 @@ export default function ExpoDashboard() {
                     <ChemicalIngredientIllustration ingredient={c.productIngredient} />
                   )}
                   {c.note && (
-                    <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
-                      {c.note}
-                    </p>
+                    <KeyPointText text={c.note} className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500" />
                   )}
                 </div>
               ))}
