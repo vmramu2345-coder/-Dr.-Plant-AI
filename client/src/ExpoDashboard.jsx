@@ -881,7 +881,7 @@ export default function ExpoDashboard() {
               {[
                 { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
-                { label: t.organic, val: scanResult?.treatmentCards?.organicSolution },
+                { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
                 { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, productIngredient: hasChemicalRecommendation && !chemicalProductImage ? recommendedChemical : '', note: hasChemicalRecommendation ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
