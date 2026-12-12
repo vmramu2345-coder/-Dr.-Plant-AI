@@ -838,8 +838,8 @@ export default function ExpoDashboard() {
                 { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
-                <div key={i} className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
-                  <img src={c.image} alt="" loading="lazy" className="mb-3 h-24 w-full rounded-xl object-cover" />
+                <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
+                  <img src={c.image} alt="" loading="lazy" className="mb-3 h-40 w-full rounded-xl bg-slate-50 object-contain" />
                   <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
                   {c.chemicalName && (
                     <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
