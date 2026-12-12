@@ -399,6 +399,31 @@ const playVoiceSummary = (speechSummary, languageCode = 'en') => {
   window.speechSynthesis.speak(utterance);
 };
 
+const ChemicalIngredientIllustration = ({ ingredient }) => {
+  const label = ingredient.trim().toUpperCase();
+  const fontSize = label.length > 24 ? 15 : label.length > 16 ? 19 : 23;
+
+  return (
+    <svg
+      viewBox="0 0 640 360"
+      role="img"
+      aria-label={`Illustrative plant-protection bottle labeled ${ingredient}; not a commercial product`}
+      className="mt-3 h-40 w-full rounded-xl bg-slate-50"
+    >
+      <rect width="640" height="360" rx="28" fill="#f1f5f9" />
+      <ellipse cx="320" cy="324" rx="112" ry="15" fill="#cbd5e1" />
+      <path d="M266 71h108v46l42 35v138c0 16-13 29-29 29H253c-16 0-29-13-29-29V152l42-35z" fill="#fff" stroke="#64748b" strokeWidth="8" />
+      <path d="M266 71h108v46H266z" fill="#1e3a8a" stroke="#1e3a8a" strokeWidth="8" />
+      <rect x="260" y="170" width="120" height="118" rx="8" fill="#e0f2fe" />
+      <path d="M260 170h120v30H260z" fill="#0f766e" />
+      <text x="320" y="192" fill="#fff" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="700" textAnchor="middle">EXAMPLE</text>
+      <text x="320" y="232" fill="#0f172a" fontFamily="Arial, sans-serif" fontSize={fontSize} fontWeight="700" textAnchor="middle">{label}</text>
+      <text x="320" y="258" fill="#475569" fontFamily="Arial, sans-serif" fontSize="12" textAnchor="middle">ILLUSTRATIVE ACTIVE INGREDIENT</text>
+      <text x="320" y="278" fill="#64748b" fontFamily="Arial, sans-serif" fontSize="11" textAnchor="middle">NOT A COMMERCIAL PRODUCT LABEL</text>
+    </svg>
+  );
+};
+
 export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
   const [scanType, setScanType] = useState('all');
@@ -414,14 +439,17 @@ export default function ExpoDashboard() {
   const t = UI_TEXT[language] || UI_TEXT.en;
   const chemicalName = scanResult?.treatmentCards?.chemicalName;
   const recommendedChemical = typeof chemicalName === 'string' ? chemicalName : '';
-  const chemicalProductImage = /propiconazole/i.test(recommendedChemical)
+  const hasChemicalRecommendation = recommendedChemical.trim().length > 0;
+  const hasPropiconazoleRecommendation = /propiconazole/i.test(recommendedChemical);
+  const hasHexaconazoleRecommendation = /hexaconazole/i.test(recommendedChemical);
+  const chemicalProductImage = hasPropiconazoleRecommendation
     ? '/assets/propiconazole-product.jpg'
-    : /hexaconazole/i.test(recommendedChemical)
+    : hasHexaconazoleRecommendation
       ? '/assets/hexaconazole-example.svg'
       : '';
-  const chemicalProductImageAlt = /propiconazole/i.test(recommendedChemical)
+  const chemicalProductImageAlt = hasPropiconazoleRecommendation
     ? t.propiconazoleImageAlt
-    : /hexaconazole/i.test(recommendedChemical)
+    : hasHexaconazoleRecommendation
       ? 'Illustrative hexaconazole fungicide bottle, not a commercial product'
       : '';
 
@@ -854,7 +882,7 @@ export default function ExpoDashboard() {
                 { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
-                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, note: chemicalProductImage ? t.chemicalProductNote : '' },
+                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, productIngredient: hasChemicalRecommendation && !chemicalProductImage ? recommendedChemical : '', note: hasChemicalRecommendation ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
@@ -876,6 +904,9 @@ export default function ExpoDashboard() {
                       loading="lazy"
                       className="mt-3 h-40 w-full rounded-xl bg-white object-contain"
                     />
+                  )}
+                  {c.productIngredient && (
+                    <ChemicalIngredientIllustration ingredient={c.productIngredient} />
                   )}
                   {c.note && (
                     <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
