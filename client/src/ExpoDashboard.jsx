@@ -40,6 +40,8 @@ const UI_TEXT = {
     seedModeTitle: "Seed analysis mode",
     seedHealthMode: "Standard seed scan",
     seedGradingMode: "Seed Grading and Quality Assessment",
+    runSeedGrading: "Run quality assessment",
+    seedGradingPrompt: "Run the visual grading assessment to see seed-quality findings here.",
     seedGradeTitle: "Visual seed grade",
     seedQualityTitle: "Quality assessment",
     seedGradingNote: "This is a visual estimate only. Germination, viability, moisture, genetic purity, and certified grade require proper testing.",
@@ -103,6 +105,8 @@ const UI_TEXT = {
     seedModeTitle: "విత్తన విశ్లేషణ విధానం",
     seedHealthMode: "సాధారణ విత్తన స్కాన్",
     seedGradingMode: "విత్తన గ్రేడింగ్ మరియు నాణ్యత అంచనా",
+    runSeedGrading: "నాణ్యత అంచనాను ప్రారంభించండి",
+    seedGradingPrompt: "విత్తన నాణ్యత దృశ్య అంచనాను ఇక్కడ చూడటానికి గ్రేడింగ్‌ను ప్రారంభించండి.",
     seedGradeTitle: "దృశ్య విత్తన గ్రేడ్",
     seedQualityTitle: "నాణ్యత అంచనా",
     seedGradingNote: "ఇది దృశ్య అంచనా మాత్రమే. మొలక శాతం, జీవశక్తి, తేమ, జన్యు స్వచ్ఛత, అధికారిక గ్రేడ్‌ను నిర్ధారించడానికి పరీక్షలు అవసరం.",
@@ -165,6 +169,8 @@ const UI_TEXT = {
     seedModeTitle: "बीज विश्लेषण मोड",
     seedHealthMode: "सामान्य बीज स्कैन",
     seedGradingMode: "बीज ग्रेडिंग और गुणवत्ता मूल्यांकन",
+    runSeedGrading: "गुणवत्ता मूल्यांकन चलाएं",
+    seedGradingPrompt: "बीज की दृश्य गुणवत्ता जांच यहां देखने के लिए ग्रेडिंग शुरू करें।",
     seedGradeTitle: "दृश्य बीज ग्रेड",
     seedQualityTitle: "गुणवत्ता मूल्यांकन",
     seedGradingNote: "यह केवल दृश्य अनुमान है। अंकुरण, जीवनक्षमता, नमी, आनुवंशिक शुद्धता और प्रमाणित ग्रेड के लिए उचित परीक्षण आवश्यक हैं।",
@@ -227,6 +233,8 @@ const UI_TEXT = {
     seedModeTitle: "விதை பகுப்பாய்வு முறை",
     seedHealthMode: "வழக்கமான விதை ஸ்கேன்",
     seedGradingMode: "விதை தரப்படுத்தல் மற்றும் தர மதிப்பீடு",
+    runSeedGrading: "தர மதிப்பீட்டை தொடங்கு",
+    seedGradingPrompt: "விதையின் காட்சி தர மதிப்பீட்டை இங்கே காண தரப்படுத்தலை தொடங்கவும்.",
     seedGradeTitle: "காட்சி விதை தரம்",
     seedQualityTitle: "தர மதிப்பீடு",
     seedGradingNote: "இது காட்சி அடிப்படையிலான மதிப்பீடு மட்டுமே. முளைப்பு, உயிர்த்திறன், ஈரப்பதம், மரபணுத் தூய்மை மற்றும் சான்றளிக்கப்பட்ட தரத்திற்கு சோதனை அவசியம்.",
@@ -289,6 +297,8 @@ const UI_TEXT = {
     seedModeTitle: "ಬೀಜ ವಿಶ್ಲೇಷಣೆ ವಿಧಾನ",
     seedHealthMode: "ಸಾಮಾನ್ಯ ಬೀಜ ಸ್ಕ್ಯಾನ್",
     seedGradingMode: "ಬೀಜ ಶ್ರೇಣೀಕರಣ ಮತ್ತು ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
+    runSeedGrading: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ ಆರಂಭಿಸಿ",
+    seedGradingPrompt: "ಬೀಜದ ದೃಶ್ಯ ಗುಣಮಟ್ಟದ ಫಲಿತಾಂಶಗಳನ್ನು ಇಲ್ಲಿ ನೋಡಲು ಶ್ರೇಣೀಕರಣ ಆರಂಭಿಸಿ.",
     seedGradeTitle: "ದೃಶ್ಯ ಬೀಜ ಶ್ರೇಣಿ",
     seedQualityTitle: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
     seedGradingNote: "ಇದು ದೃಶ್ಯ ಅಂದಾಜು ಮಾತ್ರ. ಮೊಳಕೆ, ಜೀವಶಕ್ತಿ, ತೇವಾಂಶ, ಆನುವಂಶಿಕ ಶುದ್ಧತೆ ಮತ್ತು ಪ್ರಮಾಣಿತ ಶ್ರೇಣಿಗೆ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.",
@@ -351,6 +361,8 @@ const UI_TEXT = {
     seedModeTitle: "വിത്ത് വിശകലന രീതി",
     seedHealthMode: "സാധാരണ വിത്ത് സ്കാൻ",
     seedGradingMode: "വിത്ത് ഗ്രേഡിംഗും ഗുണനിലവാര വിലയിരുത്തലും",
+    runSeedGrading: "ഗുണനിലവാര വിലയിരുത്തൽ ആരംഭിക്കുക",
+    seedGradingPrompt: "വിത്തിന്റെ ദൃശ്യ ഗുണനിലവാര ഫലം ഇവിടെ കാണാൻ ഗ്രേഡിംഗ് ആരംഭിക്കുക.",
     seedGradeTitle: "ദൃശ്യ വിത്ത് ഗ്രേഡ്",
     seedQualityTitle: "ഗുണനിലവാര വിലയിരുത്തൽ",
     seedGradingNote: "ഇത് കാഴ്ചയെ അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ വിലയിരുത്തൽ മാത്രമാണ്. മുളയ്ക്കൽ, ജീവശക്തി, ഈർപ്പം, ജനിതക ശുദ്ധി, സർട്ടിഫൈഡ് ഗ്രേഡ് എന്നിവയ്ക്ക് പരിശോധന ആവശ്യമാണ്.",
@@ -957,13 +969,14 @@ export default function ExpoDashboard() {
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
                 { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, productIngredient: hasChemicalRecommendation && !chemicalProductImage ? recommendedChemical : '', note: hasChemicalRecommendation ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention },
-                ...(scanResult && scanType === 'seed' && seedAnalysisMode === 'grading'
+                ...(scanResult && scanType === 'seed'
                   ? [{
                     label: t.seedGradingMode,
-                    grade: scanResult.seedGrade,
-                    assessmentTitle: t.seedQualityTitle,
-                    val: scanResult.seedQualityAssessment,
-                    note: t.seedGradingNote
+                    grade: seedAnalysisMode === 'grading' ? scanResult.seedGrade : '',
+                    assessmentTitle: seedAnalysisMode === 'grading' ? t.seedQualityTitle : '',
+                    val: seedAnalysisMode === 'grading' ? scanResult.seedQualityAssessment : t.seedGradingPrompt,
+                    note: seedAnalysisMode === 'grading' ? t.seedGradingNote : '',
+                    action: seedAnalysisMode !== 'grading'
                   }]
                   : [])
               ].map((c, i) => (
@@ -987,6 +1000,16 @@ export default function ExpoDashboard() {
                     <h5 className="mb-1 text-xs font-bold text-slate-700">{c.assessmentTitle}</h5>
                   )}
                   <KeyPointText text={c.val || t.noData} className="text-xs text-slate-500 leading-relaxed" />
+                  {c.action && (
+                    <button
+                      type="button"
+                      onClick={() => updateSeedAnalysisMode('grading')}
+                      disabled={isScanning}
+                      className="mt-3 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {t.runSeedGrading}
+                    </button>
+                  )}
                   {c.productImage && (
                     <img
                       src={c.productImage}
