@@ -63,6 +63,8 @@ const UI_TEXT = {
     organic: "Organic Solution",
     chemical: "Chemical Spray",
     chemicalName: "Active ingredient",
+    chemicalProductNote: "Example product image only—not an endorsement. Use only if locally registered and labeled for this crop and target.",
+    propiconazoleImageAlt: "Example Propicon Propiconazole 25% EC fungicide bottle",
     prevention: "Prevention",
     noData: "No scan data available",
     closeCam: "Close Camera"
@@ -118,6 +120,7 @@ const UI_TEXT = {
     organic: "సేంద్రీయ పరిష్కారం",
     chemical: "రసాయన పిచికారీ",
     chemicalName: "క్రియాశీల పదార్థం",
+    chemicalProductNote: "ఇది ఉదాహరణ ఉత్పత్తి చిత్రం మాత్రమే; సిఫార్సు లేదా ఆమోదం కాదు. స్థానికంగా నమోదు చేయబడి, ఈ పంట మరియు సమస్యకు లేబుల్ చేసినప్పుడు మాత్రమే ఉపయోగించండి.",
     prevention: "నివారణ చర్యలు",
     noData: "స్కాన్ డేటా అందుబాటులో లేదు",
     closeCam: "కెమెరా మూసివేయండి"
@@ -173,6 +176,7 @@ const UI_TEXT = {
     organic: "जैविक समाधान",
     chemical: "रासायनिक छिड़काव",
     chemicalName: "सक्रिय घटक",
+    chemicalProductNote: "यह केवल उदाहरण उत्पाद की तस्वीर है, समर्थन नहीं। इसका उपयोग तभी करें जब यह स्थानीय रूप से पंजीकृत हो और इस फसल व समस्या के लिए लेबल किया गया हो।",
     prevention: "बचाव के उपाय",
     noData: "कोई स्कैन डेटा उपलब्ध नहीं है",
     closeCam: "कैमरा बंद करें"
@@ -228,6 +232,7 @@ const UI_TEXT = {
     organic: "இயற்கை தீர்வு",
     chemical: "ரசாயன தெளிப்பு",
     chemicalName: "செயல்படும் மூலப்பொருள்",
+    chemicalProductNote: "இது எடுத்துக்காட்டு தயாரிப்பின் படம் மட்டுமே; பரிந்துரை அல்லது ஒப்புதல் அல்ல. உள்ளூரில் பதிவு செய்யப்பட்டு, இந்தப் பயிர் மற்றும் பிரச்சினைக்கான லேபிள் இருந்தால் மட்டுமே பயன்படுத்தவும்.",
     prevention: "தடுப்பு முறைகள்",
     noData: "தரவு எதுவும் இல்லை",
     closeCam: "கேமராவை மூடு"
@@ -283,6 +288,7 @@ const UI_TEXT = {
     organic: "ಸಾವಯವ ಪರಿಹಾರ",
     chemical: "ರಾಸಾಯನಿಕ ಸಿಂಪಡಣೆ",
     chemicalName: "ಸಕ್ರಿಯ ಘಟಕ",
+    chemicalProductNote: "ಇದು ಉದಾಹರಣೆ ಉತ್ಪನ್ನದ ಚಿತ್ರ ಮಾತ್ರ; ಅನುಮೋದನೆ ಅಥವಾ ಶಿಫಾರಸು ಅಲ್ಲ. ಸ್ಥಳೀಯವಾಗಿ ನೋಂದಾಯಿತವಾಗಿದ್ದು, ಈ ಬೆಳೆ ಮತ್ತು ಸಮಸ್ಯೆಗೆ ಲೇಬಲ್ ಇದ್ದರೆ ಮಾತ್ರ ಬಳಸಿ.",
     prevention: "ತಡೆಗಟ್ಟುವಿಕೆ",
     noData: "ಯಾವುದೇ ಮಾಹಿತಿ ಇಲ್ಲ",
     closeCam: "ಕ್ಯಾಮೆರಾ ಮುಚ್ಚಿ"
@@ -338,6 +344,7 @@ const UI_TEXT = {
     organic: "ജൈവ പരിഹാരം",
     chemical: "രാസ തളിപ്പ്",
     chemicalName: "സജീവ ഘടകം",
+    chemicalProductNote: "ഇത് ഉദാഹരണ ഉൽപ്പന്നത്തിന്റെ ചിത്രം മാത്രമാണ്; അംഗീകാരമോ ശുപാർശയോ അല്ല. പ്രാദേശികമായി രജിസ്റ്റർ ചെയ്തതും ഈ വിളയ്ക്കും പ്രശ്നത്തിനും ലേബൽ ചെയ്തതുമാണെങ്കിൽ മാത്രം ഉപയോഗിക്കുക.",
     prevention: "പ്രതിരോധ നടപടികൾ",
     noData: "വിവരങ്ങൾ ലഭ്യമല്ല",
     closeCam: "ക്യാമറ അടയ്ക്കുക"
@@ -405,6 +412,9 @@ export default function ExpoDashboard() {
   const [stats, setStats] = useState({ totalScans: 0, healthyCount: 0, diseasedCount: 0, accuracyRate: 96 });
 
   const t = UI_TEXT[language] || UI_TEXT.en;
+  const chemicalName = scanResult?.treatmentCards?.chemicalName;
+  const hasPropiconazoleRecommendation = typeof chemicalName === 'string'
+    && /propiconazole/i.test(chemicalName);
 
   useEffect(() => {
     let isMounted = true;
@@ -835,11 +845,18 @@ export default function ExpoDashboard() {
                 { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
-                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName },
+                {
+                  label: t.chemical,
+                  image: hasPropiconazoleRecommendation ? '/assets/propiconazole-product.jpg' : '/assets/chemical-spray.jpg',
+                  imageAlt: hasPropiconazoleRecommendation ? t.propiconazoleImageAlt : '',
+                  val: scanResult?.treatmentCards?.chemicalSpray,
+                  chemicalName,
+                  note: hasPropiconazoleRecommendation ? t.chemicalProductNote : ''
+                },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
-                  <img src={c.image} alt="" loading="lazy" className="mb-3 h-40 w-full rounded-xl bg-slate-50 object-contain" />
+                  <img src={c.image} alt={c.imageAlt || ''} loading="lazy" className="mb-3 h-40 w-full rounded-xl bg-slate-50 object-contain" />
                   <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
                   {c.chemicalName && (
                     <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
