@@ -42,6 +42,9 @@ const UI_TEXT = {
     seedGradingMode: "Seed Grading and Quality Assessment",
     runSeedGrading: "Run quality assessment",
     seedGradingPrompt: "Run the visual grading assessment to see seed-quality findings here.",
+    seedScanRequired: "Select a seed scan to assess seed grade and visible quality.",
+    seedImageRequired: "Upload or capture a seed image to begin the grading assessment.",
+    selectSeedScan: "Select seed scan",
     seedGradeTitle: "Visual seed grade",
     seedQualityTitle: "Quality assessment",
     seedGradingNote: "This is a visual estimate only. Germination, viability, moisture, genetic purity, and certified grade require proper testing.",
@@ -107,6 +110,9 @@ const UI_TEXT = {
     seedGradingMode: "విత్తన గ్రేడింగ్ మరియు నాణ్యత అంచనా",
     runSeedGrading: "నాణ్యత అంచనాను ప్రారంభించండి",
     seedGradingPrompt: "విత్తన నాణ్యత దృశ్య అంచనాను ఇక్కడ చూడటానికి గ్రేడింగ్‌ను ప్రారంభించండి.",
+    seedScanRequired: "విత్తన గ్రేడ్ మరియు కనిపించే నాణ్యతను అంచనా వేయడానికి విత్తన స్కాన్‌ను ఎంచుకోండి.",
+    seedImageRequired: "గ్రేడింగ్ అంచనాను ప్రారంభించడానికి విత్తన చిత్రాన్ని అప్‌లోడ్ చేయండి లేదా తీయండి.",
+    selectSeedScan: "విత్తన స్కాన్ ఎంచుకోండి",
     seedGradeTitle: "దృశ్య విత్తన గ్రేడ్",
     seedQualityTitle: "నాణ్యత అంచనా",
     seedGradingNote: "ఇది దృశ్య అంచనా మాత్రమే. మొలక శాతం, జీవశక్తి, తేమ, జన్యు స్వచ్ఛత, అధికారిక గ్రేడ్‌ను నిర్ధారించడానికి పరీక్షలు అవసరం.",
@@ -171,6 +177,9 @@ const UI_TEXT = {
     seedGradingMode: "बीज ग्रेडिंग और गुणवत्ता मूल्यांकन",
     runSeedGrading: "गुणवत्ता मूल्यांकन चलाएं",
     seedGradingPrompt: "बीज की दृश्य गुणवत्ता जांच यहां देखने के लिए ग्रेडिंग शुरू करें।",
+    seedScanRequired: "बीज ग्रेड और दिखाई देने वाली गुणवत्ता का आकलन करने के लिए बीज स्कैन चुनें।",
+    seedImageRequired: "ग्रेडिंग मूल्यांकन शुरू करने के लिए बीज की तस्वीर अपलोड करें या लें।",
+    selectSeedScan: "बीज स्कैन चुनें",
     seedGradeTitle: "दृश्य बीज ग्रेड",
     seedQualityTitle: "गुणवत्ता मूल्यांकन",
     seedGradingNote: "यह केवल दृश्य अनुमान है। अंकुरण, जीवनक्षमता, नमी, आनुवंशिक शुद्धता और प्रमाणित ग्रेड के लिए उचित परीक्षण आवश्यक हैं।",
@@ -235,6 +244,9 @@ const UI_TEXT = {
     seedGradingMode: "விதை தரப்படுத்தல் மற்றும் தர மதிப்பீடு",
     runSeedGrading: "தர மதிப்பீட்டை தொடங்கு",
     seedGradingPrompt: "விதையின் காட்சி தர மதிப்பீட்டை இங்கே காண தரப்படுத்தலை தொடங்கவும்.",
+    seedScanRequired: "விதை தரத்தையும் கண்ணுக்குத் தெரியும் தரத்தையும் மதிப்பிட விதை ஸ்கேனைத் தேர்ந்தெடுக்கவும்.",
+    seedImageRequired: "தர மதிப்பீட்டைத் தொடங்க விதைப் படத்தைப் பதிவேற்றவும் அல்லது எடுக்கவும்.",
+    selectSeedScan: "விதை ஸ்கேனைத் தேர்ந்தெடு",
     seedGradeTitle: "காட்சி விதை தரம்",
     seedQualityTitle: "தர மதிப்பீடு",
     seedGradingNote: "இது காட்சி அடிப்படையிலான மதிப்பீடு மட்டுமே. முளைப்பு, உயிர்த்திறன், ஈரப்பதம், மரபணுத் தூய்மை மற்றும் சான்றளிக்கப்பட்ட தரத்திற்கு சோதனை அவசியம்.",
@@ -299,6 +311,9 @@ const UI_TEXT = {
     seedGradingMode: "ಬೀಜ ಶ್ರೇಣೀಕರಣ ಮತ್ತು ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
     runSeedGrading: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ ಆರಂಭಿಸಿ",
     seedGradingPrompt: "ಬೀಜದ ದೃಶ್ಯ ಗುಣಮಟ್ಟದ ಫಲಿತಾಂಶಗಳನ್ನು ಇಲ್ಲಿ ನೋಡಲು ಶ್ರೇಣೀಕರಣ ಆರಂಭಿಸಿ.",
+    seedScanRequired: "ಬೀಜದ ಶ್ರೇಣಿ ಮತ್ತು ಕಾಣುವ ಗುಣಮಟ್ಟವನ್ನು ಅಂದಾಜಿಸಲು ಬೀಜ ಸ್ಕ್ಯಾನ್ ಆಯ್ಕೆಮಾಡಿ.",
+    seedImageRequired: "ಶ್ರೇಣೀಕರಣ ಮೌಲ್ಯಮಾಪನ ಪ್ರಾರಂಭಿಸಲು ಬೀಜದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಸೆರೆಹಿಡಿಯಿರಿ.",
+    selectSeedScan: "ಬೀಜ ಸ್ಕ್ಯಾನ್ ಆಯ್ಕೆಮಾಡಿ",
     seedGradeTitle: "ದೃಶ್ಯ ಬೀಜ ಶ್ರೇಣಿ",
     seedQualityTitle: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
     seedGradingNote: "ಇದು ದೃಶ್ಯ ಅಂದಾಜು ಮಾತ್ರ. ಮೊಳಕೆ, ಜೀವಶಕ್ತಿ, ತೇವಾಂಶ, ಆನುವಂಶಿಕ ಶುದ್ಧತೆ ಮತ್ತು ಪ್ರಮಾಣಿತ ಶ್ರೇಣಿಗೆ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.",
@@ -363,6 +378,9 @@ const UI_TEXT = {
     seedGradingMode: "വിത്ത് ഗ്രേഡിംഗും ഗുണനിലവാര വിലയിരുത്തലും",
     runSeedGrading: "ഗുണനിലവാര വിലയിരുത്തൽ ആരംഭിക്കുക",
     seedGradingPrompt: "വിത്തിന്റെ ദൃശ്യ ഗുണനിലവാര ഫലം ഇവിടെ കാണാൻ ഗ്രേഡിംഗ് ആരംഭിക്കുക.",
+    seedScanRequired: "വിത്തിന്റെ ഗ്രേഡും ദൃശ്യമായ ഗുണനിലവാരവും വിലയിരുത്താൻ വിത്ത് സ്കാൻ തിരഞ്ഞെടുക്കുക.",
+    seedImageRequired: "ഗ്രേഡിംഗ് വിലയിരുത്തൽ ആരംഭിക്കാൻ വിത്തിന്റെ ചിത്രം അപ്‌ലോഡ് ചെയ്യുകയോ എടുക്കുകയോ ചെയ്യുക.",
+    selectSeedScan: "വിത്ത് സ്കാൻ തിരഞ്ഞെടുക്കുക",
     seedGradeTitle: "ദൃശ്യ വിത്ത് ഗ്രേഡ്",
     seedQualityTitle: "ഗുണനിലവാര വിലയിരുത്തൽ",
     seedGradingNote: "ഇത് കാഴ്ചയെ അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ വിലയിരുത്തൽ മാത്രമാണ്. മുളയ്ക്കൽ, ജീവശക്തി, ഈർപ്പം, ജനിതക ശുദ്ധി, സർട്ടിഫൈഡ് ഗ്രേഡ് എന്നിവയ്ക്ക് പരിശോധന ആവശ്യമാണ്.",
@@ -568,6 +586,16 @@ export default function ExpoDashboard() {
     }
   };
 
+  const selectSeedScan = () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setSelectedCategory('seeds');
+    setSelectedOption(CATEGORY_OPTIONS.seeds[0]);
+    setScanType('seed');
+    setSeedAnalysisMode('grading');
+    setScanResult(null);
+    setCurrentFile(null);
+  };
+
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
   const executeScan = async (
     file,
@@ -689,18 +717,19 @@ export default function ExpoDashboard() {
             alt="Universal Plant Scan banner for crops, plants, and trees"
             className="mx-auto mb-2 w-full max-w-4xl"
           />
-          <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
-            {t.selectCategory}
-          </h4>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {[
-                  { key: 'allInOne', icon: '🌿', label: t.allInOne },
+          {selectedCategory !== 'allInOne' && (
+            <>
+              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
+                {t.selectCategory}
+              </h4>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                {[
                   { key: 'crops', icon: '🌾', label: t.crops },
                   { key: 'trees', icon: '🌳', label: t.trees },
                   { key: 'plants', icon: '🌱', label: t.plants },
                   { key: 'seeds', icon: '🫘', label: t.seeds || 'Seeds' },
                   { key: 'plantParts', icon: '🍃', label: t.plantParts }
-            ].map((category) => (
+                ].map((category) => (
                   <button
                     key={category.key}
                     type="button"
@@ -716,8 +745,8 @@ export default function ExpoDashboard() {
                     <span className="mr-1">{category.icon}</span>{category.label}
                   </button>
                 ))}
-          </div>
-          <label className="mt-4 flex flex-col gap-1.5 text-left">
+              </div>
+              <label className="mt-4 flex flex-col gap-1.5 text-left">
                 <span className="text-xs font-bold uppercase tracking-wide text-slate-100">
                   {t.selectOption}
                 </span>
@@ -733,8 +762,8 @@ export default function ExpoDashboard() {
                   </option>
                 ))}
               </select>
-          </label>
-          {scanType === 'seed' && (
+              </label>
+              {scanType === 'seed' && (
                 <fieldset className="mt-4 rounded-xl border border-emerald-100 bg-slate-900/10 p-3">
                   <legend className="px-1 text-xs font-bold uppercase tracking-wide text-slate-100">
                     {t.seedModeTitle}
@@ -761,6 +790,8 @@ export default function ExpoDashboard() {
                     ))}
                   </div>
                 </fieldset>
+              )}
+            </>
           )}
         </div>
       </section>
@@ -966,16 +997,20 @@ export default function ExpoDashboard() {
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
                 { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, productIngredient: hasChemicalRecommendation && !chemicalProductImage ? recommendedChemical : '', note: hasChemicalRecommendation ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention },
-                ...(scanResult && scanType === 'seed'
-                  ? [{
-                    label: t.seedGradingMode,
-                    grade: seedAnalysisMode === 'grading' ? scanResult.seedGrade : '',
-                    assessmentTitle: seedAnalysisMode === 'grading' ? t.seedQualityTitle : '',
-                    val: seedAnalysisMode === 'grading' ? scanResult.seedQualityAssessment : t.seedGradingPrompt,
-                    note: seedAnalysisMode === 'grading' ? t.seedGradingNote : '',
-                    action: seedAnalysisMode !== 'grading'
-                  }]
-                  : [])
+                {
+                  label: t.seedGradingMode,
+                  grade: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? scanResult.seedGrade : '',
+                  assessmentTitle: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? t.seedQualityTitle : '',
+                  val: scanType !== 'seed'
+                    ? t.seedScanRequired
+                    : !scanResult
+                      ? t.seedImageRequired
+                      : seedAnalysisMode === 'grading'
+                      ? scanResult?.seedQualityAssessment || t.noData
+                      : t.seedGradingPrompt,
+                  note: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? t.seedGradingNote : '',
+                  action: scanType !== 'seed' ? 'select' : scanResult && seedAnalysisMode !== 'grading' ? 'grade' : ''
+                }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
                   {c.image && (
@@ -1000,11 +1035,11 @@ export default function ExpoDashboard() {
                   {c.action && (
                     <button
                       type="button"
-                      onClick={() => updateSeedAnalysisMode('grading')}
+                      onClick={c.action === 'select' ? selectSeedScan : () => updateSeedAnalysisMode('grading')}
                       disabled={isScanning}
                       className="mt-3 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {t.runSeedGrading}
+                      {c.action === 'select' ? t.selectSeedScan : t.runSeedGrading}
                     </button>
                   )}
                   {c.productImage && (
