@@ -939,20 +939,11 @@ export default function ExpoDashboard() {
           )}
 
           {scanResult && scanType === 'seed' && (
-            <section className={`grid grid-cols-1 gap-4 ${seedAnalysisMode === 'grading' ? 'sm:grid-cols-2' : ''}`} aria-label="Seed information">
+            <section className="grid grid-cols-1 gap-4" aria-label="Seed information">
               <article className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
                 <h3 className="mb-2 text-sm font-bold text-emerald-800">{t.seedBenefitsTitle}</h3>
                 <KeyPointText text={scanResult.seedBenefits || t.noData} className="text-sm leading-relaxed text-slate-600" />
               </article>
-              {seedAnalysisMode === 'grading' && (
-                <article className="rounded-2xl border border-amber-100 bg-white/90 p-5 shadow-sm">
-                  <h3 className="mb-2 text-sm font-bold text-amber-800">{t.seedGradeTitle}</h3>
-                  <KeyPointText text={scanResult.seedGrade || t.noData} className="text-sm leading-relaxed text-slate-700" />
-                  <h4 className="mb-2 mt-4 text-sm font-bold text-amber-800">{t.seedQualityTitle}</h4>
-                  <KeyPointText text={scanResult.seedQualityAssessment || t.noData} className="text-sm leading-relaxed text-slate-600" />
-                  <KeyPointText text={t.seedGradingNote} className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500" />
-                </article>
-              )}
             </section>
           )}
 
@@ -965,7 +956,16 @@ export default function ExpoDashboard() {
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
                 { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, productIngredient: hasChemicalRecommendation && !chemicalProductImage ? recommendedChemical : '', note: hasChemicalRecommendation ? t.chemicalProductNote : '' },
-                { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
+                { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention },
+                ...(scanResult && scanType === 'seed' && seedAnalysisMode === 'grading'
+                  ? [{
+                    label: t.seedGradingMode,
+                    grade: scanResult.seedGrade,
+                    assessmentTitle: t.seedQualityTitle,
+                    val: scanResult.seedQualityAssessment,
+                    note: t.seedGradingNote
+                  }]
+                  : [])
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
                   {c.image && (
@@ -977,6 +977,14 @@ export default function ExpoDashboard() {
                       <span className="mr-1 text-[10px] font-semibold uppercase tracking-wide text-amber-700">{t.chemicalName}:</span>
                       {c.chemicalName}
                     </p>
+                  )}
+                  {c.grade && (
+                    <p className="mb-2 text-sm font-bold text-amber-800">
+                      {t.seedGradeTitle}: {c.grade}
+                    </p>
+                  )}
+                  {c.assessmentTitle && (
+                    <h5 className="mb-1 text-xs font-bold text-slate-700">{c.assessmentTitle}</h5>
                   )}
                   <KeyPointText text={c.val || t.noData} className="text-xs text-slate-500 leading-relaxed" />
                   {c.productImage && (
