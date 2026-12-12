@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative hexaconazole fungicide bottle</title>
+  <desc id="description">Generic, non-branded example bottle labeled hexaconazole. Check local registration and the product label.</desc>
+  <rect width="640" height="360" rx="28" fill="#f1f5f9"/>
+  <ellipse cx="320" cy="324" rx="112" ry="15" fill="#cbd5e1"/>
+  <path d="M266 71h108v46l42 35v138c0 16-13 29-29 29H253c-16 0-29-13-29-29V152l42-35z" fill="#fff" stroke="#64748b" stroke-width="8"/>
+  <path d="M266 71h108v46H266z" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="8"/>
+  <path d="M260 170h120v118H260z" rx="8" fill="#e0f2fe"/>
+  <path d="M260 170h120v30H260z" fill="#0f766e"/>
+  <text x="320" y="192" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">FUNGICIDE</text>
+  <text x="320" y="228" fill="#0f172a" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">HEXACONAZOLE</text>
+  <text x="320" y="253" fill="#475569" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">ILLUSTRATIVE ACTIVE INGREDIENT</text>
+  <text x="320" y="276" fill="#64748b" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">NOT A COMMERCIAL PRODUCT LABEL</text>
+</svg>

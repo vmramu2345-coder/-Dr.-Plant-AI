@@ -413,8 +413,17 @@ export default function ExpoDashboard() {
 
   const t = UI_TEXT[language] || UI_TEXT.en;
   const chemicalName = scanResult?.treatmentCards?.chemicalName;
-  const hasPropiconazoleRecommendation = typeof chemicalName === 'string'
-    && /propiconazole/i.test(chemicalName);
+  const recommendedChemical = typeof chemicalName === 'string' ? chemicalName : '';
+  const chemicalProductImage = /propiconazole/i.test(recommendedChemical)
+    ? '/assets/propiconazole-product.jpg'
+    : /hexaconazole/i.test(recommendedChemical)
+      ? '/assets/hexaconazole-example.svg'
+      : '';
+  const chemicalProductImageAlt = /propiconazole/i.test(recommendedChemical)
+    ? t.propiconazoleImageAlt
+    : /hexaconazole/i.test(recommendedChemical)
+      ? 'Illustrative hexaconazole fungicide bottle, not a commercial product'
+      : '';
 
   useEffect(() => {
     let isMounted = true;
@@ -845,7 +854,7 @@ export default function ExpoDashboard() {
                 { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
-                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: hasPropiconazoleRecommendation ? '/assets/propiconazole-product.jpg' : '', productImageAlt: hasPropiconazoleRecommendation ? t.propiconazoleImageAlt : '', note: hasPropiconazoleRecommendation ? t.chemicalProductNote : '' },
+                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: chemicalProductImage, productImageAlt: chemicalProductImageAlt, note: chemicalProductImage ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
