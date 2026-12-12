@@ -665,12 +665,6 @@ export default function ExpoDashboard() {
             alt="Universal Plant Scan banner for crops, plants, and trees"
             className="mx-auto mb-2 w-full max-w-4xl"
           />
-          <img
-            src="/assets/ai-seed-grading-sorting-machine.png"
-            alt="AI seed grading and sorting machine separating quality seeds"
-            loading="lazy"
-            className="mx-auto mt-2 mb-4 h-auto max-h-[30rem] w-full max-w-4xl rounded-2xl object-contain shadow-sm"
-          />
         </div>
       </section>
 
