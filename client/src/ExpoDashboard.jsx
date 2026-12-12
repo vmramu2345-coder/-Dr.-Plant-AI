@@ -689,19 +689,18 @@ export default function ExpoDashboard() {
             alt="Universal Plant Scan banner for crops, plants, and trees"
             className="mx-auto mb-2 w-full max-w-4xl"
           />
-          {selectedCategory !== 'allInOne' && (
-            <>
-              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
-                {t.selectCategory}
-              </h4>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                {[
+          <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
+            {t.selectCategory}
+          </h4>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {[
+                  { key: 'allInOne', icon: '🌿', label: t.allInOne },
                   { key: 'crops', icon: '🌾', label: t.crops },
                   { key: 'trees', icon: '🌳', label: t.trees },
                   { key: 'plants', icon: '🌱', label: t.plants },
                   { key: 'seeds', icon: '🫘', label: t.seeds || 'Seeds' },
                   { key: 'plantParts', icon: '🍃', label: t.plantParts }
-                ].map((category) => (
+            ].map((category) => (
                   <button
                     key={category.key}
                     type="button"
@@ -717,8 +716,8 @@ export default function ExpoDashboard() {
                     <span className="mr-1">{category.icon}</span>{category.label}
                   </button>
                 ))}
-              </div>
-              <label className="mt-4 flex flex-col gap-1.5 text-left">
+          </div>
+          <label className="mt-4 flex flex-col gap-1.5 text-left">
                 <span className="text-xs font-bold uppercase tracking-wide text-slate-100">
                   {t.selectOption}
                 </span>
@@ -734,8 +733,8 @@ export default function ExpoDashboard() {
                   </option>
                 ))}
               </select>
-              </label>
-              {scanType === 'seed' && (
+          </label>
+          {scanType === 'seed' && (
                 <fieldset className="mt-4 rounded-xl border border-emerald-100 bg-slate-900/10 p-3">
                   <legend className="px-1 text-xs font-bold uppercase tracking-wide text-slate-100">
                     {t.seedModeTitle}
@@ -762,8 +761,6 @@ export default function ExpoDashboard() {
                     ))}
                   </div>
                 </fieldset>
-              )}
-            </>
           )}
         </div>
       </section>
