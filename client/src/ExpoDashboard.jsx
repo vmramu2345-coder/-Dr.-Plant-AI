@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Bot, Globe, RotateCcw, Volume2, Upload, ScanLine, Activity,
-  CheckCircle, AlertTriangle, Target, Droplet, Leaf, ShieldAlert,
+  CheckCircle, AlertTriangle, Target, Droplet, Leaf, Sprout, ShieldAlert,
   Sparkles, Download, Camera
 } from 'lucide-react';
 import { fetchExpoStats, scanPlantImage } from './services/api';
@@ -37,7 +37,6 @@ const UI_TEXT = {
     seeds: "Seeds",
     seedsExamples: "Rice, wheat, cotton, chilli, tomato, maize and vegetable seeds.",
     seedBenefitsTitle: "Seed benefits and uses",
-    suitableSoilTitle: "Suitable soil",
     soilSuitabilityNote: "Soil guidance is general. Confirm local requirements with a soil test or seed supplier.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
@@ -61,6 +60,7 @@ const UI_TEXT = {
     downloadPdf: "Download Diagnostic PDF",
     treatmentTitle: "Recommended Treatment & Care",
     water: "Watering Schedule",
+    soil: "Soil",
     organic: "Organic Solution",
     chemical: "Chemical Spray",
     chemicalName: "Active ingredient",
@@ -92,7 +92,6 @@ const UI_TEXT = {
     plants: "మొక్కలు",
     plantsExamples: "ఇండోర్, గార్డెన్, ఔషధ మరియు అలంకరణ మొక్కలు.",
     seedBenefitsTitle: "విత్తన ప్రయోజనాలు మరియు ఉపయోగాలు",
-    suitableSoilTitle: "అనుకూలమైన నేల",
     soilSuitabilityNote: "నేల సమాచారం సాధారణ మార్గదర్శకం మాత్రమే. నేల పరీక్ష లేదా విత్తన సరఫరాదారుతో నిర్ధారించండి.",
     plantParts: "మొక్క భాగాలు",
     plantPartsExamples: "ఆకులు, కాండాలు, వేర్లు, పువ్వులు మరియు పండ్లు.",
@@ -116,6 +115,7 @@ const UI_TEXT = {
     downloadPdf: "డయాగ్నోస్టిక్ PDF డౌన్‌లోడ్ చేయండి",
     treatmentTitle: "సిఫార్సు చేసిన చికిత్స & సంరక్షణ",
     water: "నీటి షెడ్యూల్",
+    soil: "నేల",
     organic: "సేంద్రీయ పరిష్కారం",
     chemical: "రసాయన పిచికారీ",
     chemicalName: "క్రియాశీల పదార్థం",
@@ -147,7 +147,6 @@ const UI_TEXT = {
     plants: "पौधे",
     plantsExamples: "घर के अंदर, बगीचे, औषधीय और सजावटी पौधे.",
     seedBenefitsTitle: "बीज के लाभ और उपयोग",
-    suitableSoilTitle: "उपयुक्त मिट्टी",
     soilSuitabilityNote: "मिट्टी की जानकारी सामान्य मार्गदर्शन है। मिट्टी की जांच या बीज आपूर्तिकर्ता से पुष्टि करें।",
     plantParts: "पौधे के भाग",
     plantPartsExamples: "पत्तियां, तना, जड़ें, फूल और फल.",
@@ -171,6 +170,7 @@ const UI_TEXT = {
     downloadPdf: "निदान PDF डाउनलोड करें",
     treatmentTitle: "अनुशंसित उपचार और देखभाल",
     water: "पानी देने का समय",
+    soil: "मिट्टी",
     organic: "जैविक समाधान",
     chemical: "रासायनिक छिड़काव",
     chemicalName: "सक्रिय घटक",
@@ -202,7 +202,6 @@ const UI_TEXT = {
     plants: "தாவரங்கள்",
     plantsExamples: "உள்தோட்டம், தோட்டம், மருத்துவ மற்றும் அலங்காரத் தாவரங்கள்.",
     seedBenefitsTitle: "விதையின் நன்மைகள் மற்றும் பயன்பாடுகள்",
-    suitableSoilTitle: "ஏற்ற மண்",
     soilSuitabilityNote: "மண் தகவல் பொதுவான வழிகாட்டுதல் மட்டுமே. மண் பரிசோதனை அல்லது விதை வழங்குநரிடம் உறுதிப்படுத்தவும்.",
     plantParts: "தாவரப் பகுதிகள்",
     plantPartsExamples: "இலைகள், தண்டுகள், வேர்கள், பூக்கள் மற்றும் பழங்கள்.",
@@ -226,6 +225,7 @@ const UI_TEXT = {
     downloadPdf: "PDF பதிவிறக்கவும்",
     treatmentTitle: "பரிந்துரைக்கப்பட்ட சிகிச்சை & பராமரிப்பு",
     water: "நீர்ப்பாசன அட்டவணை",
+    soil: "மண்",
     organic: "இயற்கை தீர்வு",
     chemical: "ரசாயன தெளிப்பு",
     chemicalName: "செயல்படும் மூலப்பொருள்",
@@ -257,7 +257,6 @@ const UI_TEXT = {
     plants: "ಸಸ್ಯಗಳು",
     plantsExamples: "ಒಳಾಂಗಣ, ತೋಟ, ಔಷಧೀಯ ಮತ್ತು ಅಲಂಕಾರಿಕ ಸಸ್ಯಗಳು.",
     seedBenefitsTitle: "ಬೀಜದ ಪ್ರಯೋಜನಗಳು ಮತ್ತು ಬಳಕೆಗಳು",
-    suitableSoilTitle: "ಸೂಕ್ತ ಮಣ್ಣು",
     soilSuitabilityNote: "ಮಣ್ಣಿನ ಮಾಹಿತಿ ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಅಥವಾ ಬೀಜ ಪೂರೈಕೆದಾರರಿಂದ ದೃಢೀಕರಿಸಿ.",
     plantParts: "ಸಸ್ಯ ಭಾಗಗಳು",
     plantPartsExamples: "ಎಲೆಗಳು, ಕಾಂಡಗಳು, ಬೇರುಗಳು, ಹೂಗಳು ಮತ್ತು ಹಣ್ಣುಗಳು.",
@@ -281,6 +280,7 @@ const UI_TEXT = {
     downloadPdf: "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     treatmentTitle: "ಶಿಫಾರಸು ಮಾಡಿದ ಚಿಕಿತ್ಸೆ ಮತ್ತು ಆರೈಕೆ",
     water: "ನೀರಿನ ವೇಳಾಪಟ್ಟಿ",
+    soil: "ಮಣ್ಣು",
     organic: "ಸಾವಯವ ಪರಿಹಾರ",
     chemical: "ರಾಸಾಯನಿಕ ಸಿಂಪಡಣೆ",
     chemicalName: "ಸಕ್ರಿಯ ಘಟಕ",
@@ -312,7 +312,6 @@ const UI_TEXT = {
     plants: "സസ്യങ്ങൾ",
     plantsExamples: "ഉപരിതല, തോട്ടം, ഔഷധ, അലങ്കാര സസ്യങ്ങൾ.",
     seedBenefitsTitle: "വിത്തിന്റെ ഗുണങ്ങളും ഉപയോഗങ്ങളും",
-    suitableSoilTitle: "അനുയോജ്യമായ മണ്ണ്",
     soilSuitabilityNote: "മണ്ണിനെക്കുറിച്ചുള്ള നിർദേശം പൊതുവായതാണ്. മണ്ണ് പരിശോധനയിലൂടെയോ വിത്ത് വിതരണക്കാരനിലൂടെയോ ഉറപ്പാക്കുക.",
     plantParts: "സസ്യഭാഗങ്ങൾ",
     plantPartsExamples: "ഇലകൾ, തണ്ടുകൾ, വേരുകൾ, പൂവുകൾ, പഴങ്ങൾ.",
@@ -336,6 +335,7 @@ const UI_TEXT = {
     downloadPdf: "PDF ഡൗൺലോഡ് ചെയ്യുക",
     treatmentTitle: "ചികിത്സയും പരിചരണവും",
     water: "നനയ്ക്കുന്ന സമയം",
+    soil: "മണ്ണ്",
     organic: "ജൈവ പരിഹാരം",
     chemical: "രാസ തളിപ്പ്",
     chemicalName: "സജീവ ഘടകം",
@@ -818,20 +818,11 @@ export default function ExpoDashboard() {
           )}
 
           {scanResult && scanType === 'seed' && (
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Seed information">
+            <section className="grid grid-cols-1 gap-4" aria-label="Seed information">
               <article className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
                 <h3 className="mb-2 text-sm font-bold text-emerald-800">{t.seedBenefitsTitle}</h3>
                 <p className="text-sm leading-relaxed text-slate-600">
                   {scanResult.seedBenefits || t.noData}
-                </p>
-              </article>
-              <article className="rounded-2xl border border-amber-100 bg-white/90 p-5 shadow-sm">
-                <h3 className="mb-2 text-sm font-bold text-amber-800">{t.suitableSoilTitle}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">
-                  {scanResult.suitableSoil || t.noData}
-                </p>
-                <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
-                  {t.soilSuitabilityNote}
                 </p>
               </article>
             </section>
@@ -843,6 +834,7 @@ export default function ExpoDashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { label: t.water, icon: Droplet, val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering, illustrationBg: "bg-gradient-to-br from-blue-50 to-cyan-100", illustrationColor: "text-blue-500" },
+                { label: t.soil, icon: Sprout, val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '', illustrationBg: "bg-gradient-to-br from-amber-50 to-lime-100", illustrationColor: "text-amber-700" },
                 { label: t.organic, icon: Leaf, val: scanResult?.treatmentCards?.organicSolution, illustrationBg: "bg-gradient-to-br from-emerald-50 to-lime-100", illustrationColor: "text-emerald-600" },
                 { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName, illustrationBg: "bg-gradient-to-br from-amber-50 to-orange-100", illustrationColor: "text-amber-600" },
                 { label: t.prevention, icon: Sparkles, val: scanResult?.treatmentCards?.prevention, illustrationBg: "bg-gradient-to-br from-purple-50 to-teal-100", illustrationColor: "text-purple-600" }
@@ -861,6 +853,11 @@ export default function ExpoDashboard() {
                   <p className="text-xs text-slate-500 leading-relaxed">
                     {c.val || t.noData}
                   </p>
+                  {c.note && (
+                    <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
+                      {c.note}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

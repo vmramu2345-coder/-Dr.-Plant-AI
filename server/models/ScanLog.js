@@ -50,6 +50,7 @@ const scanLogSchema = new mongoose.Schema({
   },
   careRequirements: {
     water: String,
+    soil: String,
     temperature: String,
     sunlight: String,
   },
