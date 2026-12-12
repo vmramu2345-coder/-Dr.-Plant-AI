@@ -745,6 +745,12 @@ export default function ExpoDashboard() {
                   {t.scanTitle}{scanType !== 'all' && t[scanType] ? ` ${t[scanType]}` : ''}
                 </h3>
                 <p className="text-xs text-slate-500 mb-0 max-w-xs">{t.scanSub}</p>
+                <img
+                  src="/assets/ai-seed-grading-sorting-machine.png"
+                  alt="AI seed grading and sorting machine separating quality seeds"
+                  loading="lazy"
+                  className="my-4 h-auto max-h-56 w-full max-w-lg rounded-xl object-contain sm:max-h-64"
+                />
 
                 <input
                   id="plant-image-input"
