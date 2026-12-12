@@ -48,6 +48,7 @@ const UI_TEXT = {
     seedGradeTitle: "Visual seed grade",
     seedQualityTitle: "Quality assessment",
     seedGradingNote: "This is a visual estimate only. Germination, viability, moisture, genetic purity, and certified grade require proper testing.",
+    seedQualityUnavailable: "No clear seed material or reliable visual grade could be confirmed from this image.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
     selectOption: "Select an option",
@@ -116,6 +117,7 @@ const UI_TEXT = {
     seedGradeTitle: "దృశ్య విత్తన గ్రేడ్",
     seedQualityTitle: "నాణ్యత అంచనా",
     seedGradingNote: "ఇది దృశ్య అంచనా మాత్రమే. మొలక శాతం, జీవశక్తి, తేమ, జన్యు స్వచ్ఛత, అధికారిక గ్రేడ్‌ను నిర్ధారించడానికి పరీక్షలు అవసరం.",
+    seedQualityUnavailable: "ఈ చిత్రంలో స్పష్టమైన విత్తనాలు లేదా నమ్మదగిన దృశ్య గ్రేడ్‌ను నిర్ధారించలేకపోయాము.",
     plantParts: "మొక్క భాగాలు",
     plantPartsExamples: "ఆకులు, కాండాలు, వేర్లు, పువ్వులు మరియు పండ్లు.",
     selectOption: "ఒక ఎంపికను ఎంచుకోండి",
@@ -183,6 +185,7 @@ const UI_TEXT = {
     seedGradeTitle: "दृश्य बीज ग्रेड",
     seedQualityTitle: "गुणवत्ता मूल्यांकन",
     seedGradingNote: "यह केवल दृश्य अनुमान है। अंकुरण, जीवनक्षमता, नमी, आनुवंशिक शुद्धता और प्रमाणित ग्रेड के लिए उचित परीक्षण आवश्यक हैं।",
+    seedQualityUnavailable: "इस तस्वीर से स्पष्ट बीज या विश्वसनीय दृश्य ग्रेड की पुष्टि नहीं हो सकी।",
     plantParts: "पौधे के भाग",
     plantPartsExamples: "पत्तियां, तना, जड़ें, फूल और फल.",
     selectOption: "एक विकल्प चुनें",
@@ -250,6 +253,7 @@ const UI_TEXT = {
     seedGradeTitle: "காட்சி விதை தரம்",
     seedQualityTitle: "தர மதிப்பீடு",
     seedGradingNote: "இது காட்சி அடிப்படையிலான மதிப்பீடு மட்டுமே. முளைப்பு, உயிர்த்திறன், ஈரப்பதம், மரபணுத் தூய்மை மற்றும் சான்றளிக்கப்பட்ட தரத்திற்கு சோதனை அவசியம்.",
+    seedQualityUnavailable: "இந்தப் படத்தில் தெளிவான விதைகளையோ நம்பகமான காட்சி தரத்தையோ உறுதிப்படுத்த முடியவில்லை.",
     plantParts: "தாவரப் பகுதிகள்",
     plantPartsExamples: "இலைகள், தண்டுகள், வேர்கள், பூக்கள் மற்றும் பழங்கள்.",
     selectOption: "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
@@ -317,6 +321,7 @@ const UI_TEXT = {
     seedGradeTitle: "ದೃಶ್ಯ ಬೀಜ ಶ್ರೇಣಿ",
     seedQualityTitle: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
     seedGradingNote: "ಇದು ದೃಶ್ಯ ಅಂದಾಜು ಮಾತ್ರ. ಮೊಳಕೆ, ಜೀವಶಕ್ತಿ, ತೇವಾಂಶ, ಆನುವಂಶಿಕ ಶುದ್ಧತೆ ಮತ್ತು ಪ್ರಮಾಣಿತ ಶ್ರೇಣಿಗೆ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.",
+    seedQualityUnavailable: "ಈ ಚಿತ್ರದಿಂದ ಸ್ಪಷ್ಟವಾದ ಬೀಜ ಅಥವಾ ವಿಶ್ವಾಸಾರ್ಹ ದೃಶ್ಯ ಶ್ರೇಣಿಯನ್ನು ದೃಢೀಕರಿಸಲಾಗಲಿಲ್ಲ.",
     plantParts: "ಸಸ್ಯ ಭಾಗಗಳು",
     plantPartsExamples: "ಎಲೆಗಳು, ಕಾಂಡಗಳು, ಬೇರುಗಳು, ಹೂಗಳು ಮತ್ತು ಹಣ್ಣುಗಳು.",
     selectOption: "ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
@@ -384,6 +389,7 @@ const UI_TEXT = {
     seedGradeTitle: "ദൃശ്യ വിത്ത് ഗ്രേഡ്",
     seedQualityTitle: "ഗുണനിലവാര വിലയിരുത്തൽ",
     seedGradingNote: "ഇത് കാഴ്ചയെ അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ വിലയിരുത്തൽ മാത്രമാണ്. മുളയ്ക്കൽ, ജീവശക്തി, ഈർപ്പം, ജനിതക ശുദ്ധി, സർട്ടിഫൈഡ് ഗ്രേഡ് എന്നിവയ്ക്ക് പരിശോധന ആവശ്യമാണ്.",
+    seedQualityUnavailable: "ഈ ചിത്രത്തിൽ വ്യക്തമായ വിത്തുകളോ വിശ്വസനീയമായ ദൃശ്യ ഗ്രേഡോ സ്ഥിരീകരിക്കാനായില്ല.",
     plantParts: "സസ്യഭാഗങ്ങൾ",
     plantPartsExamples: "ഇലകൾ, തണ്ടുകൾ, വേരുകൾ, പൂവുകൾ, പഴങ്ങൾ.",
     selectOption: "ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക",
@@ -415,33 +421,6 @@ const UI_TEXT = {
     noData: "വിവരങ്ങൾ ലഭ്യമല്ല",
     closeCam: "ക്യാമറ അടയ്ക്കുക"
   }
-};
-
-const CATEGORY_OPTIONS = {
-  crops: [
-    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
-    'Barley', 'Sorghum', 'Pearl millet', 'Finger millet', 'Sugarcane',
-    'Potato', 'Onion', 'Soybean', 'Groundnut', 'Chickpea', 'Lentil',
-    'Mustard', 'Sunflower'
-  ],
-  trees: ['Mango', 'Neem', 'Coconut', 'Banana', 'Guava'],
-  plants: ['Indoor', 'Garden', 'Medicinal', 'Ornamental'],
-  seeds: [
-    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
-    'Soybean', 'Groundnut', 'Chickpea', 'Lentil', 'Sunflower', 'Vegetable', 'Flower'
-  ],
-  plantParts: ['all', 'leaf', 'stem', 'root', 'flower', 'fruit'],
-  allInOne: [
-    'all',
-    'Rice', 'Wheat', 'Cotton', 'Chilli', 'Tomato', 'Maize',
-    'Barley', 'Sorghum', 'Pearl millet', 'Finger millet', 'Sugarcane',
-    'Potato', 'Onion', 'Soybean', 'Groundnut', 'Chickpea', 'Lentil',
-    'Mustard', 'Sunflower',
-    'Mango', 'Neem', 'Coconut', 'Banana', 'Guava',
-    'Indoor', 'Garden', 'Medicinal', 'Ornamental',
-    'seed',
-    'leaf', 'stem', 'root', 'flower', 'fruit'
-  ]
 };
 
 // Web Speech Synthesis Audio Player
@@ -494,8 +473,6 @@ export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
   const [scanType, setScanType] = useState('all');
   const [seedAnalysisMode, setSeedAnalysisMode] = useState('general');
-  const [selectedCategory, setSelectedCategory] = useState('allInOne');
-  const [selectedOption, setSelectedOption] = useState('all');
   const [isScanning, setIsScanning] = useState(false);
   const [scanResult, setScanResult] = useState(null);
   const [currentFile, setCurrentFile] = useState(null);
@@ -519,6 +496,9 @@ export default function ExpoDashboard() {
     : hasHexaconazoleRecommendation
       ? 'Illustrative hexaconazole fungicide bottle, not a commercial product'
       : '';
+  const hasSeedGradingResult = scanType === 'seed'
+    && seedAnalysisMode === 'grading'
+    && Boolean(scanResult?.seedGrade || scanResult?.seedQualityAssessment);
 
   useEffect(() => {
     let isMounted = true;
@@ -553,47 +533,15 @@ export default function ExpoDashboard() {
     setScanResult(null);
     setCurrentFile(null);
     setIsScanning(false);
-    setSelectedCategory('allInOne');
-    setSelectedOption('all');
     setScanType('all');
     setSeedAnalysisMode('general');
   }, []);
 
-  const updatePlantSelection = (category, option) => {
-    const nextScanType = (
-      category === 'seeds'
-      || (category === 'allInOne' && option === 'seed')
-    )
-      ? 'seed'
-      : (
-        category === 'plantParts'
-        || (category === 'allInOne' && CATEGORY_OPTIONS.plantParts.includes(option))
-      )
-        ? option
-        : 'all';
-    setSelectedCategory(category);
-    setSelectedOption(option);
-    setScanType(nextScanType);
-    if (currentFile) {
-      executeScan(currentFile, language, nextScanType, category, option);
-    }
-  };
-
-  const updateSeedAnalysisMode = (mode) => {
-    setSeedAnalysisMode(mode);
-    if (currentFile && scanType === 'seed') {
-      executeScan(currentFile, language, scanType, selectedCategory, selectedOption, mode);
-    }
-  };
-
-  const selectSeedScan = () => {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    setSelectedCategory('seeds');
-    setSelectedOption(CATEGORY_OPTIONS.seeds[0]);
+  const runSeedGrading = () => {
+    if (!currentFile || isScanning) return;
     setScanType('seed');
     setSeedAnalysisMode('grading');
-    setScanResult(null);
-    setCurrentFile(null);
+    executeScan(currentFile, language, 'seed', 'allInOne', 'all', 'grading');
   };
 
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
@@ -601,8 +549,8 @@ export default function ExpoDashboard() {
     file,
     targetLang,
     targetType,
-    targetCategory = selectedCategory,
-    targetSelection = selectedOption,
+    targetCategory = 'allInOne',
+    targetSelection = 'all',
     targetSeedAnalysisMode = seedAnalysisMode
   ) => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -717,82 +665,6 @@ export default function ExpoDashboard() {
             alt="Universal Plant Scan banner for crops, plants, and trees"
             className="mx-auto mb-2 w-full max-w-4xl"
           />
-          {selectedCategory !== 'allInOne' && (
-            <>
-              <h4 className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-100">
-                {t.selectCategory}
-              </h4>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                {[
-                  { key: 'crops', icon: '🌾', label: t.crops },
-                  { key: 'trees', icon: '🌳', label: t.trees },
-                  { key: 'plants', icon: '🌱', label: t.plants },
-                  { key: 'seeds', icon: '🫘', label: t.seeds || 'Seeds' },
-                  { key: 'plantParts', icon: '🍃', label: t.plantParts }
-                ].map((category) => (
-                  <button
-                    key={category.key}
-                    type="button"
-                    onClick={() => updatePlantSelection(category.key, CATEGORY_OPTIONS[category.key][0])}
-                    aria-pressed={selectedCategory === category.key}
-                    disabled={isScanning}
-                    className={`rounded-xl border px-3 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                      selectedCategory === category.key
-                        ? 'border-emerald-600 bg-emerald-600 text-white'
-                        : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-400'
-                    }`}
-                  >
-                    <span className="mr-1">{category.icon}</span>{category.label}
-                  </button>
-                ))}
-              </div>
-              <label className="mt-4 flex flex-col gap-1.5 text-left">
-                <span className="text-xs font-bold uppercase tracking-wide text-slate-100">
-                  {t.selectOption}
-                </span>
-              <select
-                value={selectedOption}
-                onChange={(event) => updatePlantSelection(selectedCategory, event.target.value)}
-                disabled={isScanning}
-                className="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:opacity-60"
-              >
-                {CATEGORY_OPTIONS[selectedCategory].map((option) => (
-                  <option key={option} value={option}>
-                    {t[option] || option}
-                  </option>
-                ))}
-              </select>
-              </label>
-              {scanType === 'seed' && (
-                <fieldset className="mt-4 rounded-xl border border-emerald-100 bg-slate-900/10 p-3">
-                  <legend className="px-1 text-xs font-bold uppercase tracking-wide text-slate-100">
-                    {t.seedModeTitle}
-                  </legend>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {[
-                      { value: 'general', label: t.seedHealthMode },
-                      { value: 'grading', label: t.seedGradingMode }
-                    ].map((mode) => (
-                      <button
-                        key={mode.value}
-                        type="button"
-                        onClick={() => updateSeedAnalysisMode(mode.value)}
-                        aria-pressed={seedAnalysisMode === mode.value}
-                        disabled={isScanning}
-                        className={`rounded-lg border px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                          seedAnalysisMode === mode.value
-                            ? 'border-emerald-600 bg-emerald-600 text-white'
-                            : 'border-emerald-200 bg-white text-emerald-900 hover:border-emerald-400'
-                        }`}
-                      >
-                        {mode.label}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              )}
-            </>
-          )}
         </div>
       </section>
 
@@ -999,17 +871,17 @@ export default function ExpoDashboard() {
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention },
                 {
                   label: t.seedGradingMode,
-                  grade: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? scanResult.seedGrade : '',
-                  assessmentTitle: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? t.seedQualityTitle : '',
-                  val: scanType !== 'seed'
-                    ? t.seedScanRequired
-                    : !scanResult
-                      ? t.seedImageRequired
-                      : seedAnalysisMode === 'grading'
-                      ? scanResult?.seedQualityAssessment || t.noData
-                      : t.seedGradingPrompt,
-                  note: scanResult && scanType === 'seed' && seedAnalysisMode === 'grading' ? t.seedGradingNote : '',
-                  action: scanType !== 'seed' ? 'select' : scanResult && seedAnalysisMode !== 'grading' ? 'grade' : ''
+                  grade: hasSeedGradingResult ? scanResult.seedGrade : '',
+                  assessmentTitle: hasSeedGradingResult ? t.seedQualityTitle : '',
+                  val: isScanning && scanType === 'seed'
+                    ? t.scanning
+                    : hasSeedGradingResult
+                      ? scanResult.seedQualityAssessment || t.seedQualityUnavailable
+                      : scanType === 'seed' && seedAnalysisMode === 'grading'
+                        ? t.seedQualityUnavailable
+                        : t.seedGradingPrompt,
+                  note: hasSeedGradingResult ? t.seedGradingNote : '',
+                  action: hasSeedGradingResult ? '' : 'grade'
                 }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
@@ -1035,11 +907,11 @@ export default function ExpoDashboard() {
                   {c.action && (
                     <button
                       type="button"
-                      onClick={c.action === 'select' ? selectSeedScan : () => updateSeedAnalysisMode('grading')}
-                      disabled={isScanning}
+                      onClick={runSeedGrading}
+                      disabled={isScanning || !currentFile}
                       className="mt-3 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {c.action === 'select' ? t.selectSeedScan : t.runSeedGrading}
+                      {t.runSeedGrading}
                     </button>
                   )}
                   {c.productImage && (
