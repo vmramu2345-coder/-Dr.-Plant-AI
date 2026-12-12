@@ -15,6 +15,8 @@ const scanLogSchema = new mongoose.Schema({
   },
   evidenceObserved: String,
   uncertainty: String,
+  seedBenefits: String,
+  suitableSoil: String,
   possibleAlternatives: [String],
   healthStatus: {
     type: String,

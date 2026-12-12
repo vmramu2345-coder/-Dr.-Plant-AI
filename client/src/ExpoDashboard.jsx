@@ -36,6 +36,9 @@ const UI_TEXT = {
     plantsExamples: "Indoor, garden, medicinal and ornamental plants.",
     seeds: "Seeds",
     seedsExamples: "Rice, wheat, cotton, chilli, tomato, maize and vegetable seeds.",
+    seedBenefitsTitle: "Seed benefits and uses",
+    suitableSoilTitle: "Suitable soil",
+    soilSuitabilityNote: "Soil guidance is general. Confirm local requirements with a soil test or seed supplier.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
     selectOption: "Select an option",
@@ -88,6 +91,9 @@ const UI_TEXT = {
     treesExamples: "మామిడి, వేప, కొబ్బరి, అరటి, జామ మొదలైనవి.",
     plants: "మొక్కలు",
     plantsExamples: "ఇండోర్, గార్డెన్, ఔషధ మరియు అలంకరణ మొక్కలు.",
+    seedBenefitsTitle: "విత్తన ప్రయోజనాలు మరియు ఉపయోగాలు",
+    suitableSoilTitle: "అనుకూలమైన నేల",
+    soilSuitabilityNote: "నేల సమాచారం సాధారణ మార్గదర్శకం మాత్రమే. నేల పరీక్ష లేదా విత్తన సరఫరాదారుతో నిర్ధారించండి.",
     plantParts: "మొక్క భాగాలు",
     plantPartsExamples: "ఆకులు, కాండాలు, వేర్లు, పువ్వులు మరియు పండ్లు.",
     selectOption: "ఒక ఎంపికను ఎంచుకోండి",
@@ -140,6 +146,9 @@ const UI_TEXT = {
     treesExamples: "आम, नीम, नारियल, केला, अमरूद आदि.",
     plants: "पौधे",
     plantsExamples: "घर के अंदर, बगीचे, औषधीय और सजावटी पौधे.",
+    seedBenefitsTitle: "बीज के लाभ और उपयोग",
+    suitableSoilTitle: "उपयुक्त मिट्टी",
+    soilSuitabilityNote: "मिट्टी की जानकारी सामान्य मार्गदर्शन है। मिट्टी की जांच या बीज आपूर्तिकर्ता से पुष्टि करें।",
     plantParts: "पौधे के भाग",
     plantPartsExamples: "पत्तियां, तना, जड़ें, फूल और फल.",
     selectOption: "एक विकल्प चुनें",
@@ -192,6 +201,9 @@ const UI_TEXT = {
     treesExamples: "மாமரம், வேம்பு, தென்னை, வாழை, கொய்யா போன்றவை.",
     plants: "தாவரங்கள்",
     plantsExamples: "உள்தோட்டம், தோட்டம், மருத்துவ மற்றும் அலங்காரத் தாவரங்கள்.",
+    seedBenefitsTitle: "விதையின் நன்மைகள் மற்றும் பயன்பாடுகள்",
+    suitableSoilTitle: "ஏற்ற மண்",
+    soilSuitabilityNote: "மண் தகவல் பொதுவான வழிகாட்டுதல் மட்டுமே. மண் பரிசோதனை அல்லது விதை வழங்குநரிடம் உறுதிப்படுத்தவும்.",
     plantParts: "தாவரப் பகுதிகள்",
     plantPartsExamples: "இலைகள், தண்டுகள், வேர்கள், பூக்கள் மற்றும் பழங்கள்.",
     selectOption: "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
@@ -244,6 +256,9 @@ const UI_TEXT = {
     treesExamples: "ಮಾವು, ಬೇವು, ತೆಂಗು, ಬಾಳೆಹಣ್ಣು, ಪೇರಲ ಇತ್ಯಾದಿ.",
     plants: "ಸಸ್ಯಗಳು",
     plantsExamples: "ಒಳಾಂಗಣ, ತೋಟ, ಔಷಧೀಯ ಮತ್ತು ಅಲಂಕಾರಿಕ ಸಸ್ಯಗಳು.",
+    seedBenefitsTitle: "ಬೀಜದ ಪ್ರಯೋಜನಗಳು ಮತ್ತು ಬಳಕೆಗಳು",
+    suitableSoilTitle: "ಸೂಕ್ತ ಮಣ್ಣು",
+    soilSuitabilityNote: "ಮಣ್ಣಿನ ಮಾಹಿತಿ ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಅಥವಾ ಬೀಜ ಪೂರೈಕೆದಾರರಿಂದ ದೃಢೀಕರಿಸಿ.",
     plantParts: "ಸಸ್ಯ ಭಾಗಗಳು",
     plantPartsExamples: "ಎಲೆಗಳು, ಕಾಂಡಗಳು, ಬೇರುಗಳು, ಹೂಗಳು ಮತ್ತು ಹಣ್ಣುಗಳು.",
     selectOption: "ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
@@ -296,6 +311,9 @@ const UI_TEXT = {
     treesExamples: "മാവ്, വേപ്പം, തേങ്ങ, വാഴ, പേര മരം.",
     plants: "സസ്യങ്ങൾ",
     plantsExamples: "ഉപരിതല, തോട്ടം, ഔഷധ, അലങ്കാര സസ്യങ്ങൾ.",
+    seedBenefitsTitle: "വിത്തിന്റെ ഗുണങ്ങളും ഉപയോഗങ്ങളും",
+    suitableSoilTitle: "അനുയോജ്യമായ മണ്ണ്",
+    soilSuitabilityNote: "മണ്ണിനെക്കുറിച്ചുള്ള നിർദേശം പൊതുവായതാണ്. മണ്ണ് പരിശോധനയിലൂടെയോ വിത്ത് വിതരണക്കാരനിലൂടെയോ ഉറപ്പാക്കുക.",
     plantParts: "സസ്യഭാഗങ്ങൾ",
     plantPartsExamples: "ഇലകൾ, തണ്ടുകൾ, വേരുകൾ, പൂവുകൾ, പഴങ്ങൾ.",
     selectOption: "ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക",
@@ -797,6 +815,26 @@ export default function ExpoDashboard() {
                 description: scanResult.description || scanResult.speechSummary
               }}
             />
+          )}
+
+          {scanResult && scanType === 'seed' && (
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Seed information">
+              <article className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
+                <h3 className="mb-2 text-sm font-bold text-emerald-800">{t.seedBenefitsTitle}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {scanResult.seedBenefits || t.noData}
+                </p>
+              </article>
+              <article className="rounded-2xl border border-amber-100 bg-white/90 p-5 shadow-sm">
+                <h3 className="mb-2 text-sm font-bold text-amber-800">{t.suitableSoilTitle}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {scanResult.suitableSoil || t.noData}
+                </p>
+                <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
+                  {t.soilSuitabilityNote}
+                </p>
+              </article>
+            </section>
           )}
 
           {/* Treatment Cards Grid */}

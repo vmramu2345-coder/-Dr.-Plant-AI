@@ -206,6 +206,7 @@ Care and treatment recommendation rules:
 4. Chemical spray: recommend a spray only when a treatable pest or disease is supported by the evidence and diagnosis confidence is at least 60. Name a suitable active ingredient or product class only when confident it targets the identified problem and is appropriate for the plant; never invent a brand, dose, dilution, or spray interval. Put the standard generic active-ingredient name in chemicalName only when confidently recommending one; otherwise return an empty string. Tell the grower to use only a locally registered product labeled for that plant and target, and follow its directions, protective equipment requirements, re-entry and pre-harvest intervals, pollinator precautions, and weather restrictions. If the plant is healthy, the diagnosis is uncertain, or no spray is justified, state in the selected language that a chemical spray is not recommended and give the reason.
 5. Prevention: provide two or three prioritized steps tailored to the likely problem, such as sanitation, airflow and spacing, careful watering, crop rotation where relevant, resistant varieties, or monitoring. Avoid steps that do not apply to the identified plant.
 6. For healthy plants, state that no treatment is needed and provide maintenance and prevention advice. For uncertain diagnoses, clearly label recommendations as general and avoid chemical treatment.
+7. For seed scans only, include seedBenefits with practical benefits or common uses of the identified seed/crop, and suitableSoil with the soil texture, drainage, and pH range only when reliably known for that identified crop. Do not claim that benefits, germination, or soil pH can be confirmed from the photo. If the seed identity is uncertain, make that uncertainty clear and avoid crop-specific soil claims. For non-seed scans, return empty strings for both fields.
 
 Provide natural-language output in language code "${language}". Keep scientific binomials and pesticide active-ingredient names in their standard form; translate the explanatory text.
 
@@ -220,6 +221,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   "diagnosisConfidence": 85,
   "evidenceObserved": "Key visible evidence supporting the diagnosis in ${language}",
   "uncertainty": "What could not be confirmed or why diagnosis is uncertain in ${language}",
+  "seedBenefits": "Practical benefits or common uses of the identified seed/crop in ${language}, or empty string when this is not a seed scan",
+  "suitableSoil": "Suitable soil texture, drainage, and pH guidance for the identified crop in ${language}, or empty string when this is not a seed scan",
   "possibleAlternatives": ["Possible alternative diagnosis 1", "Possible alternative diagnosis 2"],
   "speechSummary": "2-sentence diagnostic summary for speech synthesis in ${language}",
   "careRequirements": {
@@ -261,6 +264,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
     aiAnalysis.uncertainty = aiAnalysis.uncertainty || (diagnosisConfidence < 60
       ? 'Species or diagnosis could not be confirmed with the available image.'
       : 'No major uncertainty stated.');
+    aiAnalysis.seedBenefits = typeof aiAnalysis.seedBenefits === 'string' ? aiAnalysis.seedBenefits : '';
+    aiAnalysis.suitableSoil = typeof aiAnalysis.suitableSoil === 'string' ? aiAnalysis.suitableSoil : '';
     aiAnalysis.possibleAlternatives = Array.isArray(aiAnalysis.possibleAlternatives)
       ? aiAnalysis.possibleAlternatives
       : [];
@@ -277,6 +282,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
         diagnosisConfidence,
         evidenceObserved: aiAnalysis.evidenceObserved,
         uncertainty: aiAnalysis.uncertainty,
+        seedBenefits: aiAnalysis.seedBenefits,
+        suitableSoil: aiAnalysis.suitableSoil,
         possibleAlternatives: aiAnalysis.possibleAlternatives,
         speechSummary: aiAnalysis.speechSummary,
         languageUsed: language,
