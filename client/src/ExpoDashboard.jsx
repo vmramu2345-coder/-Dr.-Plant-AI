@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Bot, Globe, RotateCcw, Volume2, Upload, ScanLine, Activity,
-  CheckCircle, AlertTriangle, Target, Droplet, Leaf, Sprout, ShieldAlert,
-  Sparkles, Download, Camera
+  CheckCircle, AlertTriangle, Target, Download, Camera
 } from 'lucide-react';
 import { fetchExpoStats, scanPlantImage } from './services/api';
 import PlantScanner from './components/PlantScanner';
@@ -833,16 +832,14 @@ export default function ExpoDashboard() {
             <h3 className="text-sm font-bold text-slate-800">{t.treatmentTitle}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { label: t.water, icon: Droplet, val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering, illustrationBg: "bg-gradient-to-br from-blue-50 to-cyan-100", illustrationColor: "text-blue-500" },
-                { label: t.soil, icon: Sprout, val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '', illustrationBg: "bg-gradient-to-br from-amber-50 to-lime-100", illustrationColor: "text-amber-700" },
-                { label: t.organic, icon: Leaf, val: scanResult?.treatmentCards?.organicSolution, illustrationBg: "bg-gradient-to-br from-emerald-50 to-lime-100", illustrationColor: "text-emerald-600" },
-                { label: t.chemical, icon: ShieldAlert, val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName, illustrationBg: "bg-gradient-to-br from-amber-50 to-orange-100", illustrationColor: "text-amber-600" },
-                { label: t.prevention, icon: Sparkles, val: scanResult?.treatmentCards?.prevention, illustrationBg: "bg-gradient-to-br from-purple-50 to-teal-100", illustrationColor: "text-purple-600" }
+                { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
+                { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
+                { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
+                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName: scanResult?.treatmentCards?.chemicalName },
+                { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
                 <div key={i} className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
-                  <div className={`mb-3 flex h-24 items-center justify-center rounded-xl ${c.illustrationBg}`}>
-                    <c.icon className={`h-12 w-12 ${c.illustrationColor}`} strokeWidth={1.5} aria-hidden="true" />
-                  </div>
+                  <img src={c.image} alt="" loading="lazy" className="mb-3 h-24 w-full rounded-xl object-cover" />
                   <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
                   {c.chemicalName && (
                     <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
