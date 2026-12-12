@@ -845,18 +845,11 @@ export default function ExpoDashboard() {
                 { label: t.water, image: '/assets/watering-schedule.jpg', val: scanResult?.careRequirements?.watering || scanResult?.treatmentCards?.watering },
                 { label: t.soil, image: '/assets/soil.jpg', val: scanType === 'seed' ? scanResult?.suitableSoil || scanResult?.careRequirements?.soil : scanResult?.careRequirements?.soil || scanResult?.suitableSoil, note: scanType === 'seed' ? t.soilSuitabilityNote : '' },
                 { label: t.organic, image: '/assets/organic-solution.jpg', val: scanResult?.treatmentCards?.organicSolution },
-                {
-                  label: t.chemical,
-                  image: hasPropiconazoleRecommendation ? '/assets/propiconazole-product.jpg' : '/assets/chemical-spray.jpg',
-                  imageAlt: hasPropiconazoleRecommendation ? t.propiconazoleImageAlt : '',
-                  val: scanResult?.treatmentCards?.chemicalSpray,
-                  chemicalName,
-                  note: hasPropiconazoleRecommendation ? t.chemicalProductNote : ''
-                },
+                { label: t.chemical, image: '/assets/chemical-spray.jpg', val: scanResult?.treatmentCards?.chemicalSpray, chemicalName, productImage: hasPropiconazoleRecommendation ? '/assets/propiconazole-product.jpg' : '', productImageAlt: hasPropiconazoleRecommendation ? t.propiconazoleImageAlt : '', note: hasPropiconazoleRecommendation ? t.chemicalProductNote : '' },
                 { label: t.prevention, image: '/assets/prevention.jpg', val: scanResult?.treatmentCards?.prevention }
               ].map((c, i) => (
                 <div key={i} className="min-h-80 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
-                  <img src={c.image} alt={c.imageAlt || ''} loading="lazy" className="mb-3 h-40 w-full rounded-xl bg-slate-50 object-contain" />
+                  <img src={c.image} alt="" loading="lazy" className="mb-3 h-40 w-full rounded-xl bg-slate-50 object-contain" />
                   <h4 className="mb-2 text-xs font-bold text-slate-700">{c.label}</h4>
                   {c.chemicalName && (
                     <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
@@ -867,6 +860,14 @@ export default function ExpoDashboard() {
                   <p className="text-xs text-slate-500 leading-relaxed">
                     {c.val || t.noData}
                   </p>
+                  {c.productImage && (
+                    <img
+                      src={c.productImage}
+                      alt={c.productImageAlt || ''}
+                      loading="lazy"
+                      className="mt-3 h-40 w-full rounded-xl bg-white object-contain"
+                    />
+                  )}
                   {c.note && (
                     <p className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500">
                       {c.note}
