@@ -118,6 +118,7 @@ app.post('/api/scan', async (req, res) => {
       scanType = 'leaf',
       plantCategory,
       plantSelection,
+      seedAnalysisMode = 'general',
       triage = {}
     } = req.body;
 
@@ -127,6 +128,10 @@ app.post('/api/scan', async (req, res) => {
 
     if (!SCAN_TYPES.includes(scanType)) {
       return res.status(400).json({ success: false, error: 'Invalid scan type. Choose all, leaf, stem, root, flower, fruit, or seed.' });
+    }
+
+    if (!['general', 'grading'].includes(seedAnalysisMode)) {
+      return res.status(400).json({ success: false, error: 'Invalid seed analysis mode.' });
     }
 
     if (plantCategory !== undefined || plantSelection !== undefined) {
@@ -185,6 +190,9 @@ app.post('/api/scan', async (req, res) => {
       .filter(([, value]) => value)
       .map(([label, value]) => `${label}: ${value.replace(/_/g, ' ')}`)
       .join('\n') || 'No triage observations were provided.';
+    const seedGradingInstructions = scanType === 'seed' && seedAnalysisMode === 'grading'
+      ? 'Provide a visual seed grade as Good, Fair, Poor, or Insufficient visual evidence, and a concise quality assessment based only on visible size uniformity, shape, color, cracks, shriveling, visible mold, pest damage, and debris. Call this a visual estimate, not an official or certified grade. Do not infer germination rate, viability, genetic purity, moisture content, or internal damage from the photo; explain that laboratory or germination testing is needed for those.'
+      : 'For seedGrade and seedQualityAssessment, return empty strings unless seed analysis mode is grading.';
     const promptText = `You are an expert plant pathologist and botanist. Diagnose the ${scanType === 'all' ? 'plant' : scanType} shown in the image. ${partInstructions[scanType]}
 Accuracy rules:
 1. Identify the plant species before naming a disease.
@@ -209,6 +217,7 @@ Care and treatment recommendation rules:
 7. For healthy plants, state that no treatment is needed and provide maintenance and prevention advice. For uncertain diagnoses, clearly label recommendations as general and avoid chemical treatment.
 8. For seed scans only, include seedBenefits with practical benefits or common uses of the identified seed/crop. Do not claim that benefits, germination, or soil pH can be confirmed from the photo. If the seed identity is uncertain, make that uncertainty clear and avoid crop-specific claims. For non-seed scans, return an empty string for seedBenefits.
 
+${seedGradingInstructions}
 Provide natural-language output in language code "${language}". Keep scientific binomials and pesticide active-ingredient names in their standard form; translate the explanatory text.
 
 Return ONLY a raw JSON object matching this structure EXACTLY:
@@ -224,6 +233,8 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
   "uncertainty": "What could not be confirmed or why diagnosis is uncertain in ${language}",
   "seedBenefits": "Practical benefits or common uses of the identified seed/crop in ${language}, or empty string when this is not a seed scan",
   "suitableSoil": "Suitable soil texture, drainage, and pH guidance for the identified crop in ${language}, or empty string when this is not a seed scan",
+  "seedGrade": "Visual seed grade: Good, Fair, Poor, or Insufficient visual evidence, translated to ${language}, or empty string unless grading mode is selected",
+  "seedQualityAssessment": "Visual seed-quality assessment and limits of photo-based assessment in ${language}, or empty string unless grading mode is selected",
   "possibleAlternatives": ["Possible alternative diagnosis 1", "Possible alternative diagnosis 2"],
   "speechSummary": "2-sentence diagnostic summary for speech synthesis in ${language}",
   "careRequirements": {
@@ -268,6 +279,10 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
       : 'No major uncertainty stated.');
     aiAnalysis.seedBenefits = typeof aiAnalysis.seedBenefits === 'string' ? aiAnalysis.seedBenefits : '';
     aiAnalysis.suitableSoil = typeof aiAnalysis.suitableSoil === 'string' ? aiAnalysis.suitableSoil : '';
+    aiAnalysis.seedGrade = typeof aiAnalysis.seedGrade === 'string' ? aiAnalysis.seedGrade : '';
+    aiAnalysis.seedQualityAssessment = typeof aiAnalysis.seedQualityAssessment === 'string'
+      ? aiAnalysis.seedQualityAssessment
+      : '';
     aiAnalysis.possibleAlternatives = Array.isArray(aiAnalysis.possibleAlternatives)
       ? aiAnalysis.possibleAlternatives
       : [];
@@ -286,6 +301,9 @@ Return ONLY a raw JSON object matching this structure EXACTLY:
         uncertainty: aiAnalysis.uncertainty,
         seedBenefits: aiAnalysis.seedBenefits,
         suitableSoil: aiAnalysis.suitableSoil,
+        seedAnalysisMode: scanType === 'seed' ? seedAnalysisMode : 'general',
+        seedGrade: aiAnalysis.seedGrade,
+        seedQualityAssessment: aiAnalysis.seedQualityAssessment,
         possibleAlternatives: aiAnalysis.possibleAlternatives,
         speechSummary: aiAnalysis.speechSummary,
         languageUsed: language,

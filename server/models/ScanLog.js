@@ -17,6 +17,13 @@ const scanLogSchema = new mongoose.Schema({
   uncertainty: String,
   seedBenefits: String,
   suitableSoil: String,
+  seedAnalysisMode: {
+    type: String,
+    enum: ['general', 'grading'],
+    default: 'general',
+  },
+  seedGrade: String,
+  seedQualityAssessment: String,
   possibleAlternatives: [String],
   healthStatus: {
     type: String,

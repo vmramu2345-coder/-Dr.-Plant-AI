@@ -37,6 +37,12 @@ const UI_TEXT = {
     seedsExamples: "Rice, wheat, cotton, chilli, tomato, maize and vegetable seeds.",
     seedBenefitsTitle: "Seed benefits and uses",
     soilSuitabilityNote: "Soil guidance is general. Confirm local requirements with a soil test or seed supplier.",
+    seedModeTitle: "Seed analysis mode",
+    seedHealthMode: "Standard seed scan",
+    seedGradingMode: "Seed Grading and Quality Assessment",
+    seedGradeTitle: "Visual seed grade",
+    seedQualityTitle: "Quality assessment",
+    seedGradingNote: "This is a visual estimate only. Germination, viability, moisture, genetic purity, and certified grade require proper testing.",
     plantParts: "Plant parts",
     plantPartsExamples: "Leaves, stems, roots, flowers and fruits.",
     selectOption: "Select an option",
@@ -94,6 +100,12 @@ const UI_TEXT = {
     plantsExamples: "ఇండోర్, గార్డెన్, ఔషధ మరియు అలంకరణ మొక్కలు.",
     seedBenefitsTitle: "విత్తన ప్రయోజనాలు మరియు ఉపయోగాలు",
     soilSuitabilityNote: "నేల సమాచారం సాధారణ మార్గదర్శకం మాత్రమే. నేల పరీక్ష లేదా విత్తన సరఫరాదారుతో నిర్ధారించండి.",
+    seedModeTitle: "విత్తన విశ్లేషణ విధానం",
+    seedHealthMode: "సాధారణ విత్తన స్కాన్",
+    seedGradingMode: "విత్తన గ్రేడింగ్ మరియు నాణ్యత అంచనా",
+    seedGradeTitle: "దృశ్య విత్తన గ్రేడ్",
+    seedQualityTitle: "నాణ్యత అంచనా",
+    seedGradingNote: "ఇది దృశ్య అంచనా మాత్రమే. మొలక శాతం, జీవశక్తి, తేమ, జన్యు స్వచ్ఛత, అధికారిక గ్రేడ్‌ను నిర్ధారించడానికి పరీక్షలు అవసరం.",
     plantParts: "మొక్క భాగాలు",
     plantPartsExamples: "ఆకులు, కాండాలు, వేర్లు, పువ్వులు మరియు పండ్లు.",
     selectOption: "ఒక ఎంపికను ఎంచుకోండి",
@@ -150,6 +162,12 @@ const UI_TEXT = {
     plantsExamples: "घर के अंदर, बगीचे, औषधीय और सजावटी पौधे.",
     seedBenefitsTitle: "बीज के लाभ और उपयोग",
     soilSuitabilityNote: "मिट्टी की जानकारी सामान्य मार्गदर्शन है। मिट्टी की जांच या बीज आपूर्तिकर्ता से पुष्टि करें।",
+    seedModeTitle: "बीज विश्लेषण मोड",
+    seedHealthMode: "सामान्य बीज स्कैन",
+    seedGradingMode: "बीज ग्रेडिंग और गुणवत्ता मूल्यांकन",
+    seedGradeTitle: "दृश्य बीज ग्रेड",
+    seedQualityTitle: "गुणवत्ता मूल्यांकन",
+    seedGradingNote: "यह केवल दृश्य अनुमान है। अंकुरण, जीवनक्षमता, नमी, आनुवंशिक शुद्धता और प्रमाणित ग्रेड के लिए उचित परीक्षण आवश्यक हैं।",
     plantParts: "पौधे के भाग",
     plantPartsExamples: "पत्तियां, तना, जड़ें, फूल और फल.",
     selectOption: "एक विकल्प चुनें",
@@ -206,6 +224,12 @@ const UI_TEXT = {
     plantsExamples: "உள்தோட்டம், தோட்டம், மருத்துவ மற்றும் அலங்காரத் தாவரங்கள்.",
     seedBenefitsTitle: "விதையின் நன்மைகள் மற்றும் பயன்பாடுகள்",
     soilSuitabilityNote: "மண் தகவல் பொதுவான வழிகாட்டுதல் மட்டுமே. மண் பரிசோதனை அல்லது விதை வழங்குநரிடம் உறுதிப்படுத்தவும்.",
+    seedModeTitle: "விதை பகுப்பாய்வு முறை",
+    seedHealthMode: "வழக்கமான விதை ஸ்கேன்",
+    seedGradingMode: "விதை தரப்படுத்தல் மற்றும் தர மதிப்பீடு",
+    seedGradeTitle: "காட்சி விதை தரம்",
+    seedQualityTitle: "தர மதிப்பீடு",
+    seedGradingNote: "இது காட்சி அடிப்படையிலான மதிப்பீடு மட்டுமே. முளைப்பு, உயிர்த்திறன், ஈரப்பதம், மரபணுத் தூய்மை மற்றும் சான்றளிக்கப்பட்ட தரத்திற்கு சோதனை அவசியம்.",
     plantParts: "தாவரப் பகுதிகள்",
     plantPartsExamples: "இலைகள், தண்டுகள், வேர்கள், பூக்கள் மற்றும் பழங்கள்.",
     selectOption: "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
@@ -262,6 +286,12 @@ const UI_TEXT = {
     plantsExamples: "ಒಳಾಂಗಣ, ತೋಟ, ಔಷಧೀಯ ಮತ್ತು ಅಲಂಕಾರಿಕ ಸಸ್ಯಗಳು.",
     seedBenefitsTitle: "ಬೀಜದ ಪ್ರಯೋಜನಗಳು ಮತ್ತು ಬಳಕೆಗಳು",
     soilSuitabilityNote: "ಮಣ್ಣಿನ ಮಾಹಿತಿ ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಅಥವಾ ಬೀಜ ಪೂರೈಕೆದಾರರಿಂದ ದೃಢೀಕರಿಸಿ.",
+    seedModeTitle: "ಬೀಜ ವಿಶ್ಲೇಷಣೆ ವಿಧಾನ",
+    seedHealthMode: "ಸಾಮಾನ್ಯ ಬೀಜ ಸ್ಕ್ಯಾನ್",
+    seedGradingMode: "ಬೀಜ ಶ್ರೇಣೀಕರಣ ಮತ್ತು ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
+    seedGradeTitle: "ದೃಶ್ಯ ಬೀಜ ಶ್ರೇಣಿ",
+    seedQualityTitle: "ಗುಣಮಟ್ಟ ಮೌಲ್ಯಮಾಪನ",
+    seedGradingNote: "ಇದು ದೃಶ್ಯ ಅಂದಾಜು ಮಾತ್ರ. ಮೊಳಕೆ, ಜೀವಶಕ್ತಿ, ತೇವಾಂಶ, ಆನುವಂಶಿಕ ಶುದ್ಧತೆ ಮತ್ತು ಪ್ರಮಾಣಿತ ಶ್ರೇಣಿಗೆ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.",
     plantParts: "ಸಸ್ಯ ಭಾಗಗಳು",
     plantPartsExamples: "ಎಲೆಗಳು, ಕಾಂಡಗಳು, ಬೇರುಗಳು, ಹೂಗಳು ಮತ್ತು ಹಣ್ಣುಗಳು.",
     selectOption: "ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ",
@@ -318,6 +348,12 @@ const UI_TEXT = {
     plantsExamples: "ഉപരിതല, തോട്ടം, ഔഷധ, അലങ്കാര സസ്യങ്ങൾ.",
     seedBenefitsTitle: "വിത്തിന്റെ ഗുണങ്ങളും ഉപയോഗങ്ങളും",
     soilSuitabilityNote: "മണ്ണിനെക്കുറിച്ചുള്ള നിർദേശം പൊതുവായതാണ്. മണ്ണ് പരിശോധനയിലൂടെയോ വിത്ത് വിതരണക്കാരനിലൂടെയോ ഉറപ്പാക്കുക.",
+    seedModeTitle: "വിത്ത് വിശകലന രീതി",
+    seedHealthMode: "സാധാരണ വിത്ത് സ്കാൻ",
+    seedGradingMode: "വിത്ത് ഗ്രേഡിംഗും ഗുണനിലവാര വിലയിരുത്തലും",
+    seedGradeTitle: "ദൃശ്യ വിത്ത് ഗ്രേഡ്",
+    seedQualityTitle: "ഗുണനിലവാര വിലയിരുത്തൽ",
+    seedGradingNote: "ഇത് കാഴ്ചയെ അടിസ്ഥാനമാക്കിയുള്ള ഏകദേശ വിലയിരുത്തൽ മാത്രമാണ്. മുളയ്ക്കൽ, ജീവശക്തി, ഈർപ്പം, ജനിതക ശുദ്ധി, സർട്ടിഫൈഡ് ഗ്രേഡ് എന്നിവയ്ക്ക് പരിശോധന ആവശ്യമാണ്.",
     plantParts: "സസ്യഭാഗങ്ങൾ",
     plantPartsExamples: "ഇലകൾ, തണ്ടുകൾ, വേരുകൾ, പൂവുകൾ, പഴങ്ങൾ.",
     selectOption: "ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക",
@@ -427,6 +463,7 @@ const ChemicalIngredientIllustration = ({ ingredient }) => {
 export default function ExpoDashboard() {
   const [language, setLanguage] = useState('en');
   const [scanType, setScanType] = useState('all');
+  const [seedAnalysisMode, setSeedAnalysisMode] = useState('general');
   const [selectedCategory, setSelectedCategory] = useState('allInOne');
   const [selectedOption, setSelectedOption] = useState('all');
   const [isScanning, setIsScanning] = useState(false);
@@ -489,6 +526,7 @@ export default function ExpoDashboard() {
     setSelectedCategory('allInOne');
     setSelectedOption('all');
     setScanType('all');
+    setSeedAnalysisMode('general');
   }, []);
 
   const updatePlantSelection = (category, option) => {
@@ -511,13 +549,21 @@ export default function ExpoDashboard() {
     }
   };
 
+  const updateSeedAnalysisMode = (mode) => {
+    setSeedAnalysisMode(mode);
+    if (currentFile && scanType === 'seed') {
+      executeScan(currentFile, language, scanType, selectedCategory, selectedOption, mode);
+    }
+  };
+
   // Updated Base64 JSON Vercel Backend Execution with Image Compression
   const executeScan = async (
     file,
     targetLang,
     targetType,
     targetCategory = selectedCategory,
-    targetSelection = selectedOption
+    targetSelection = selectedOption,
+    targetSeedAnalysisMode = seedAnalysisMode
   ) => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setIsScanning(true);
@@ -576,7 +622,8 @@ export default function ExpoDashboard() {
         language: targetLang || 'en',
         scanType: targetType || 'all',
         plantCategory: targetCategory,
-        plantSelection: targetSelection
+        plantSelection: targetSelection,
+        seedAnalysisMode: targetType === 'seed' ? targetSeedAnalysisMode : 'general'
       });
 
       if (res?.success) {
@@ -676,6 +723,34 @@ export default function ExpoDashboard() {
                 ))}
               </select>
               </label>
+              {scanType === 'seed' && (
+                <fieldset className="mt-4 rounded-xl border border-emerald-100 bg-slate-900/10 p-3">
+                  <legend className="px-1 text-xs font-bold uppercase tracking-wide text-slate-100">
+                    {t.seedModeTitle}
+                  </legend>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {[
+                      { value: 'general', label: t.seedHealthMode },
+                      { value: 'grading', label: t.seedGradingMode }
+                    ].map((mode) => (
+                      <button
+                        key={mode.value}
+                        type="button"
+                        onClick={() => updateSeedAnalysisMode(mode.value)}
+                        aria-pressed={seedAnalysisMode === mode.value}
+                        disabled={isScanning}
+                        className={`rounded-lg border px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                          seedAnalysisMode === mode.value
+                            ? 'border-emerald-600 bg-emerald-600 text-white'
+                            : 'border-emerald-200 bg-white text-emerald-900 hover:border-emerald-400'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
             </>
           )}
         </div>
@@ -864,11 +939,20 @@ export default function ExpoDashboard() {
           )}
 
           {scanResult && scanType === 'seed' && (
-            <section className="grid grid-cols-1 gap-4" aria-label="Seed information">
+            <section className={`grid grid-cols-1 gap-4 ${seedAnalysisMode === 'grading' ? 'sm:grid-cols-2' : ''}`} aria-label="Seed information">
               <article className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
                 <h3 className="mb-2 text-sm font-bold text-emerald-800">{t.seedBenefitsTitle}</h3>
                 <KeyPointText text={scanResult.seedBenefits || t.noData} className="text-sm leading-relaxed text-slate-600" />
               </article>
+              {seedAnalysisMode === 'grading' && (
+                <article className="rounded-2xl border border-amber-100 bg-white/90 p-5 shadow-sm">
+                  <h3 className="mb-2 text-sm font-bold text-amber-800">{t.seedGradeTitle}</h3>
+                  <KeyPointText text={scanResult.seedGrade || t.noData} className="text-sm leading-relaxed text-slate-700" />
+                  <h4 className="mb-2 mt-4 text-sm font-bold text-amber-800">{t.seedQualityTitle}</h4>
+                  <KeyPointText text={scanResult.seedQualityAssessment || t.noData} className="text-sm leading-relaxed text-slate-600" />
+                  <KeyPointText text={t.seedGradingNote} className="mt-3 border-t border-amber-100 pt-2 text-xs leading-relaxed text-slate-500" />
+                </article>
+              )}
             </section>
           )}
 
